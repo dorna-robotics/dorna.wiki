@@ -31,21 +31,21 @@ robot = Dorna()                             # create a Dorna obje
 #robot = Dorna("path_to_customized_config.yaml")
 ```
 
-#### `Dorna(config_path=None)`
-Create a Dorna object.
+## Connection
+After initialization, we need to establish a communication link between the Dorna object and the robot. There are set of methods available for this purpose. 
 
-**Input**
-* `config_path` _(optional) - string_: Path to the configuration file.
+### Listing USB Ports 
+``` python
+.port_list()
+```
 
 **Return**
-* An instance of Dorna class.
+* Return the name of all available USB ports as in a JSON list.
 
 **Example**
 ```python
-from dorna import Dorna                     # import Dorna class
-robot = Dorna()                             # create a Dorna object, called robot
-# or
-#robot = Dorna("path_to_customized_config.yaml")
+robot.port_list()    # name of all USB ports
+#'["COM1", "COM15"]'
 ```
 
 
