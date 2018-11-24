@@ -11,7 +11,7 @@ pip install dorna
 ## Initialization
 For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default configuration, but we can initialize it with our own customized configuration file, and pass in the path to the customized configuration file during the initialization as a parameter.
 
-### Creating Dorna object 
+### Creating A Dorna Object 
 ``` python
 Dorna(config_path = None)
 ```
