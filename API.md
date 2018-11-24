@@ -1,7 +1,9 @@
 # API
-* Installation
-* Initialization
-
+* [Installation](#installation)
+* [Initialization](#initialization)
+  * [Creating A Dorna Object](#creating-a-dorna-object)
+* [Connection](#connection)
+  * [Listing USB Ports](#listing-usb-ports)
 ## Installation
 The latest version of the API is available on PYPI and GitHub. Install with pip:
 ```bash
