@@ -42,7 +42,7 @@ After initialization, we need to establish a communication link between the Do
 ```
 
 **Return**
-* Return the name of all available USB ports as in a JSON list.
+* Return the name of all available USB ports in a JSON list.
 
 **Example**
 ```python
