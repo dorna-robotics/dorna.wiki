@@ -49,4 +49,33 @@ robot.port_list()    # name of all USB ports
 #'["COM1", "COM15"]'
 ```
 
+### Updating Firmware 
+``` python
+.update_firmware (port_name = None , firmware_path = None)
+```
+
+Update the firmware of the robot connected to the selected port (port_name), with the new firmware file located at firmware_path.  
+Note that the firmware update process can take few minutes. You can obtain the status of this process by calling the .log method in a separate thread.
+
+**Input**
+* port_name (optional) -- string: Name of the robot USB port. If no USB port is passed as a parameter, then the Dorna object automatically find the proper USB port.
+*firmware_path (optional) -- string: Path to the firmware binary file (.bin file). If the firmware path is not passed, then the default firmware that comes with the API package will be installed.
+
+**Return**
+* JSON dictionary: '{"status": status, "message": message}' 
+  * status: If the update process is successful then the status is 0, otherwise it is 100.
+  * message: A string message that gives extra more description of the result.  
+
+**Example**
+```python
+robot.update_firmware()           # Robot is connected to COM1
+#'{"status": 0, "message": "firmware updated"}'
+# or
+robot.update_firmware(port_name = "COM15")  # the robot is connected to COM1
+#'{"status": 100, "message": "USB port stopped working, try again"}'
+```
+
+
+
+
 
