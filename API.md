@@ -1,4 +1,3 @@
-# API
 * [Installation](#installation)
 * [Initialization](#initialization)
   * [Creating A Dorna Object](#creating-a-dorna-object)
