@@ -3,6 +3,16 @@
   * [Creating A Dorna Object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB Ports](#listing-usb-ports)
+* [Properties](#properties)
+* [Homing](#homing)
+* [Configuration](#configuration)
+* [Helper Methods](#helper-methods)
+  * [Move](#move)
+  * [G-code](#g-code)
+  * [Output](#output)
+  * [Laser](#laser)
+  * [Servo](#servo)
+
 ## Installation
 The latest version of the API is available on PYPI and GitHub. Install with pip:
 ```bash
@@ -192,3 +202,63 @@ robot.halt()     # halt all the motions
 ## Configuration
 
 ## Helper Methods
+
+### Move 
+``` python
+.move(prm, append = True)
+```
+This method is basically equivalent to `.play({"command": "move", "prm": prm}, append)`.
+The only difference is that the `prm` parameter can also be given in a JSON object format.
+
+**Example**
+```python
+???
+```
+
+### G-code 
+``` python
+.gcode(prm, append = True)
+```
+This method is basically equivalent to `.play({"command": "gcode", "prm": prm}, append)`.
+The only difference is that the `prm` parameter can also be given in a JSON object format.
+
+**Example**
+```python
+???
+```
+
+### Output 
+``` python
+.output(prm, append = True)
+```
+This method is basically equivalent to `.play({"command": "output", "prm": prm}, append)`.
+The only difference is that the `prm` parameter can also be given in a JSON object format.
+
+**Example**
+```python
+???
+```
+
+### Laser 
+``` python
+.laser(prm, append = True)
+```
+This method is basically equivalent to `.play({"command": "laser", "prm": prm}, append)`.
+The only difference is that the `prm` parameter can also be given in a JSON object format.
+
+**Example**
+```python
+???
+```
+
+### Servo 
+``` python
+.servo(prm, append = True)
+```
+This method is basically equivalent to `.play({"command": "servo", "prm": prm}, append)`.
+The only difference is that the `prm` parameter can also be given in a JSON object format.
+
+**Example**
+```python
+???
+```
