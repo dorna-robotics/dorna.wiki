@@ -1,4 +1,3 @@
-* [Installation](#installation)
 * [Initialization](#initialization)
   * [Creating a Dorna Object](#creating-a-dorna-object)
 * [Connection](#connection)
@@ -32,28 +31,6 @@
   * [Output](#output)
   * [Laser](#laser)
   * [Servo](#servo)
-
-## Installation
-The latest version of the API is available on [PyPI](https://pypi.org/project/dorna/) and [GitHub](https://github.com/smhty/dorna).  
-
-**PyPI**  
-To install the package from the PyPI server, simply use the `pip` command in command line:
-```bash
-pip install dorna
-```
-or
-```bash
-pip install git+https://github.com/smhty/dorna.git
-```
-**GitHub**  
-Another option is to first clone the repository from GitHub directly:
-```bash
-git clone https://github.com/smhty/dorna.git
-```
-Then just run the `setup.py` file from that directory,
-```bash
-python setup.py install
-```
 
 ## Initialization
 For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default configuration, but we can initialize it with our own customized configuration file, and pass in the path to the customized configuration file during the initialization as a parameter.
