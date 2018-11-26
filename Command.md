@@ -12,11 +12,14 @@ Each command is a [JSON object](#https://www.json.org/) with pairs of key and va
 * `"command"`: The value associated to this key holds the name of the command.
 * `"prm"`: The value assigned to this key holds the parameters for that specific command.
 
+The list of valid commands are
 Next we describe the valid commands and the parameter associated to each command. 
 
 ## Command
 ### Move
+```json
+{"command": "move", "prm": }
+```
 This command moves the robot to a specific point in space. During a move command, the robot moves from an initial point (start point), to another point (end point).
-
 move command has multiple keys in the parameter.
 
