@@ -16,3 +16,7 @@ Next we describe the valid commands and the parameter associated to each command
 
 ## Command
 ### Move
+This command moves the robot to a specific point in space. During a move command, the robot moves from an initial point (start point), to another point (end point).
+
+move command has multiple keys in the parameter.
+
