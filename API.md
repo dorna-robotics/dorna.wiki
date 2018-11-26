@@ -1,22 +1,25 @@
 * [Installation](#installation)
 * [Initialization](#initialization)
-  * [Creating A Dorna Object](#creating-a-dorna-object)
+  * [Creating a Dorna Object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB Ports](#listing-usb-ports)
-* [Send Command To The Robot](#Send-Command-To-The-Robot)
+* [Send Command to The Robot](#send-command-to-the-robot)
+  * [Play Commands](#play-commands)
+  * [Pause Commands](#pause-commands)
+  * [Halt Robot](#halt-robot)
 * [Properties](#properties)
   * [General Status](#General-Status)
   * [Position](#Position)
   * [IO Status](#IO-Status)
   * [Commands Status](#Commands-Status)
 * [Homing](#homing)
-  * [Homing Status Of The Joints](#Homing-Status-Of-The-Joints)
+  * [Homing Status of The Joints](#Homing-Status-Of-The-Joints)
   * [Homing](#Homing)
   * [Manually Set The Joints Value](#Manually-Set-The-Joints-Value)
   * [Calibration](#Calibration)
 * [Configuration](#configuration)
   * [Robot Configuration](#Get-And-Save-The-Robot-Configuration)
-  * [Number Of Axes](#Get-And-Set-The-Number-Of-Axes)
+  * [Number of Axes](#Get-And-Set-The-Number-Of-Axes)
   * [Unit System](#Get-And-Set-The-Robot-Unit-System)
   * [Joints limit](#Joints-limit)
   * [Toolhead](#Toolhead)
@@ -31,9 +34,25 @@
   * [Servo](#servo)
 
 ## Installation
-The latest version of the API is available on PYPI and GitHub. Install with pip:
+The latest version of the API is available on [PyPI](https://pypi.org/project/dorna/) and [GitHub](https://github.com/smhty/dorna).  
+
+**PyPI**  
+To install the package from the PyPI server, simply use the `pip` command in command line:
 ```bash
 pip install dorna
+```
+or
+```bash
+pip install git+https://github.com/smhty/dorna.git
+```
+**GitHub**  
+Another option is to first clone the repository from GitHub directly:
+```bash
+git clone https://github.com/smhty/dorna.git
+```
+Then just run the `setup.py` file from that directory,
+```bash
+python setup.py install
 ```
 
 ## Initialization
