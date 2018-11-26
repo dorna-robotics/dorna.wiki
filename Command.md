@@ -1,4 +1,4 @@
-* [Format](#format)
+* [Introduction](#introduction)
 * [Parameter](#parameter)
   * [Axis](#axis)
   * [Unit](#unit)
@@ -9,12 +9,17 @@
   * [Motion](#motion)
 
 ## Introduction
-In this section we describe the list of valid commands available for Dorna. Each command is a [JSON object](#https://www.json.org/) with pairs of key and value.
-The two main keys for each command  are "commands" and "prm".
-
-"command": The value associated to this key holds the name of the command.
-
-"prm": The value assigned to this key holds the parameters for that specific command.
+In this section we describe the list of valid commands available for Dorna. 
+Each command is a [JSON object](#https://www.json.org/) with pairs of key and value. The two main keys for each command  are `"commands"` and `"prm"`:
+``` JSON
+{
+   "command": _command,
+   "prm": _prm
+}
+```
+(`{"command": ..., "prm": ...}`):
+* `"command"`: The value associated to this key holds the name of the command.
+* `"prm"`: The value assigned to this key holds the parameters for that specific command.
 
 ​
 
