@@ -201,6 +201,51 @@ robot.halt()     # halt all the motions
 
 ## Configuration
 
+### Get And Set The Motion Parameters
+``` python
+.config()
+.save_config()
+```
+
+### Get And Set The Number Of Axes 
+``` python
+.axis()
+.set_axis()
+```
+### Get And Set The Robot Unit System 
+``` python
+.unit()
+.set_unit()
+```
+### Get And Set The Robot Joint limits 
+``` python
+.limit()
+.set_limit()
+```
+### Calibrate The Robot 
+``` python
+.calibrate()
+```
+### Get And Set The Toolhead 
+``` python
+.toolhead()
+.set_toolhead()
+```
+### Get And Set The Default Speed 
+``` python
+.default_speed()
+.set_default_speed()
+```
+### Get And Set The Default Jerk
+``` python
+.default_jerk()
+.set_default_jerk()
+```
+### Get And Set The Motion Parameters
+``` python
+.motion()
+.set_motion()
+```
 ## Helper Methods
 
 ### Move 
