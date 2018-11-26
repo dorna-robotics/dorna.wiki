@@ -9,13 +9,22 @@
   * [Motion](#motion)
 
 ## Introduction
+In this section we describe the list of valid commands available for Dorna. Each command is a [JSON object](#https://www.json.org/) with pairs of key and value.
+The two main keys for each command  are "commands" and "prm".
+
+"command": The value associated to this key holds the name of the command.
+
+"prm": The value assigned to this key holds the parameters for that specific command.
+
+​
+
+Next we describe the valid commands and the parameter associated to them. 
+
 Some of the main parameters, that describe the robot behavior, are stored in the configuration file.
 The configuration file is formatted in [YAML](https://en.wikipedia.org/wiki/YAML). YAML is a human-readable language and can be used in many applications where data is being stored.   
 The configuration file is called `config.yaml`, and it is located in the main directory of the API. Each parameter is documented, so feel free to look through the files and get familiar with the parameters available to you.
 
-## Parameter
-
-### Axis
+## Move
 This parameter stores the options for the axes of the robot. The available keys, and associated values are:
 * `number`: Dorna is a 5-axis robotic arm, and by default the number of axes is set to `5`. If you are using the sixth axis, then you can change the `number` key from `5` to `6`. Notice that the only valid values for the `number` key is `5` or `6`.  
 
