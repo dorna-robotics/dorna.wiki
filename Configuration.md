@@ -1,4 +1,4 @@
-* [Format](#format)
+* [Introduction](#introduction)
 * [Parameter](#parameter)
   * [Axis](#axis)
   * [Unit](#unit)
