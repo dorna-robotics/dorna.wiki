@@ -33,7 +33,7 @@ The available keys are:
 
 | Key  | Value | Description |
 | --- | --- | --- |
-| length  | "mm" or "inch" | Unit length system  |
+| length  | "mm" or "inch" | length unit system  |
 
 ### Limit
 Set the rotary limit for the three joints, `j0`, `j1` and `j2`. If a joint has a rotary limit `[a , b]`, then that joint can not go above `b` degree, and below `a` degree. So, setting the limits is very helpful way to make sure that robot will not crash into itself.
@@ -48,13 +48,24 @@ Set the rotary limit for the three joints, `j0`, `j1` and `j2`. If a joint has a
 | `j2` | `[j2_lower_limit, j2_upper_limit]` | `-175 deg< j2_lower_limit < j2_upper_limit < 175 deg`  |
 
 ### Calibrate
-This part holds the calibration values for the joints `j0`, `j1`, `j2`, `j3` and `j4`. By setting the calibration value we make sure that the robot always display the true values. 
+This part holds the calibration values for the joints `j0`, `j1`, `j2`, `j3` and `j4`. By setting the calibration values we make sure that the joints always return the true values. 
 The available keys are:
 * `j0`: The calibration key for `j0` in degree.
-* `j0`: The calibration key for `j0` in degree.
-* `j0`: The calibration key for `j0` in degree.
-* `j0`: The calibration key for `j0` in degree.
+* `j1`: The calibration key for `j1` in degree.
+* `j2`: The calibration key for `j2` in degree.
+* `j3`: The calibration key for `j3` in degree.
+* `j4`: The calibration key for `j4` in degree.
 
-| Key  | Value | Description |
-| --- | --- | --- |
-| length  | "mm" or "inch" | Unit length system  |
+### Toolhead
+We can attach different toolheads to the robot. And it is important to adjust the length of the toolheads every time we change it.
+* `x`: Length of the toolhead in the robot length unit system.
+
+### Default Speed
+This is the default speed for the robot during a motion. There are two types of default speed:
+* `joint`: The default speed of the robot in the joint space, and is given in deg per minutes. This means it only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"joint"`.
+* `xyz`: The default speed of the robot in the Cartesian (xyz) space, and is given in length unit system per minutes. This means it only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"xyz"` or `"circle"`.
+
+### Default Jerk
+This is the default jerk for the robot during a motion. The jerk values are usually very large, and the values here are divided by 1,000,000. Like default speed, there are two types of default jerk:
+* `joint`: The default jerk of the robot in the joint space, and is given in deg per minutes^3. This means it only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"joint"`.
+* `xyz`: The default speed of the robot in the Cartesian (xyz) space, and is given in length unit system per minutes^3. This means it only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"xyz"` or `"circle"`.  
