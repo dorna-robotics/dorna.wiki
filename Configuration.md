@@ -67,5 +67,10 @@ This is the default speed for the robot during a motion. There are two types of 
 
 ### Default Jerk
 This is the default jerk for the robot during a motion. The jerk values are usually very large, and the values here are divided by 1,000,000. Like default speed, there are two types of default jerk:
-* `joint`: The default jerk of the robot in the joint space, and is given in deg per minutes^3. This means it only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"joint"`.
-* `xyz`: The default speed of the robot in the Cartesian (xyz) space, and is given in length unit system per minutes^3. This means it only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"xyz"` or `"circle"`.  
+* `joint`: The default jerk of the robot in the joint space as an array (list) of size 5, and each element in the array is given in deg per minutes^3. The joint default jerk only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"joint"`. The 5 elements in the array represents the default jerk for the 5 joints `j0` to `j4`, respectively.
+* `xyz`: The default jerk of the robot in the Cartesian (xyz) space as an array (list) of size 5, and each element in the array is given in the robot length unit system per minutes^3. The xyz default jerk only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"line"`, or `"circle"`. The 5 elements in the array represents the default jerk for the 5 axes `x`, `y`, `z`, `a` and `b`, respectively.
+
+### Motion
+This section keeps some of the motion parameters.
+* `jt`: Also known as the junction integration time is a way to set cornering velocity limits. `jt` is a normalized scaled factor that is normally set to `1.000`. Set to less than `1` for slower cornering (less aggressive), greater than `1` (but probably less than 4) for more aggressive cornering.
+* `ct`: Also known as the chordal tolerance. Arcs are generated as sets of very short straight lines that approximate a curve. Each line is a "chord" that spans the endpoints of that segment of the arc. Chordal tolerance sets the maximum allowable deviation between the true arc and straight line that approximates it - which will be the value of the deviation in the middle of the line / arc. Setting chordal tolerance high will make curves "rougher", but they can execute faster. Setting them smaller will make for smoother arcs that may take longer to execute. The default value is `0.01` mm.
