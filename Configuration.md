@@ -1,6 +1,5 @@
-* [Introduction](#introduction)
 * [Format](#format)
-* [Option](#option)
+* [Parameter](#parameter)
   * [Axis](#axis)
   * [Unit](#unit)
   * [Limit](#limit)
@@ -10,13 +9,11 @@
   * [Motion](#motion)
 
 ## Introduction
-Some of the useful variables, that describe the robot characteristics, are stored in the config directory. Each option is documented, so feel free to look through the files and get familiar with the options available to you.
-
-## Format
+Some of the main parameters, that describe the robot behavior, are stored in the configuration file.
 The configuration file is formatted in [YAML](https://en.wikipedia.org/wiki/YAML). YAML is a human-readable language and can be used in many applications where data is being stored.   
-The configuration file is called `config.yaml`, and it is located in the main directory of the API.
+The configuration file is called `config.yaml`, and it is located in the main directory of the API. Each parameter is documented, so feel free to look through the files and get familiar with the parameters available to you.
 
-## Option 
+## Parameter
 
 ### Axis
 This key holds the options for the axes of the robot. The available keys are:
@@ -49,12 +46,12 @@ Set the rotary limit for the three joints, `j0`, `j1` and `j2`. If a joint has a
 
 ### Calibrate
 This part holds the calibration values for the joints `j0`, `j1`, `j2`, `j3` and `j4`. By setting the calibration values we make sure that the joints always return the true values. 
-The available keys are:
-* `j0`: The calibration key for `j0` in degree.
-* `j1`: The calibration key for `j1` in degree.
-* `j2`: The calibration key for `j2` in degree.
-* `j3`: The calibration key for `j3` in degree.
-* `j4`: The calibration key for `j4` in degree.
+The available keys and values are:
+* `j0`: The calibration value for joint `j0` in degree.
+* `j1`: The calibration value for joint `j1` in degree.
+* `j2`: The calibration value for joint `j2` in degree.
+* `j3`: The calibration value for joint `j3` in degree.
+* `j4`: The calibration value for joint `j4` in degree.
 
 ### Toolhead
 We can attach different toolheads to the robot. And it is important to adjust the length of the toolheads every time we change it.
@@ -75,3 +72,9 @@ This section keeps some of the motion parameters.
 * `jt`: Also known as the junction integration time is a way to set cornering velocity limits. `jt` is a normalized scaled factor that is normally set to `1.000`. Set to less than `1` for slower cornering (less aggressive), greater than `1` (but probably less than 4) for more aggressive cornering.
 * `ct`: Also known as the chordal tolerance. Arcs are generated as sets of very short straight lines that approximate a curve. Each line is a "chord" that spans the endpoints of that segment of the arc. Chordal tolerance sets the maximum allowable deviation between the true arc and straight line that approximates it - which will be the value of the deviation in the middle of the line / arc. Setting chordal tolerance high will make curves "rougher", but they can execute faster. Setting them smaller will make for smoother arcs that may take longer to execute. The default value is `0.01` mm.
 * `gpa`: Path control mode is a parameter to tell the robot how to behave at the end of each path. There are 3 modes for the value. `gpa: 0` is the exact path mode (G61), `gpa: 1` is the exact stop mode (G61.1), and `gpa: 2` is the continuous mode (G64).
+
+| Key  | Value | Description |
+| --- | --- | --- |
+| `jt` | min: 0.01, max: 5, default: 1 | Junction integration time |
+| `ct` | default: 0.01 mm | Chordal tolerance |
+| `gpa` | 0 = exact path, 1 = exact stop, 2 = continuous | Path control mode |
