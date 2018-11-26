@@ -3,9 +3,26 @@
   * [Creating A Dorna Object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB Ports](#listing-usb-ports)
+* [Send Command To The Robot](#Send-Command-To-The-Robot)
 * [Properties](#properties)
+  * [General Status](#General-Status)
+  * [Position](#Position)
+  * [IO Status](#IO-Status)
+  * [Commands Status](#Commands-Status)
 * [Homing](#homing)
+  * [Homing Status Of The Joints](#Homing-Status-Of-The-Joints)
+  * [Homing](#Homing)
+  * [Manually Set The Joints Value](#Manually-Set-The-Joints-Value)
+  * [Calibration](#Calibration)
 * [Configuration](#configuration)
+  * [Robot Configuration](#Get-And-Save-The-Robot-Configuration)
+  * [Number Of Axes](#Get-And-Set-The-Number-Of-Axes)
+  * [Unit System](#Get-And-Set-The-Robot-Unit-System)
+  * [Joints limit](#Joints-limit)
+  * [Toolhead](#Toolhead)
+  * [Default Speed](#Default-Speed)
+  * [Default Jerk](#Default-Jerk)
+  * [Motion Parameters](#Motion-Parameters)
 * [Helper Methods](#helper-methods)
   * [Move](#move)
   * [G-code](#g-code)
@@ -201,7 +218,7 @@ robot.halt()     # halt all the motions
 
 ## Configuration
 
-### Get And Set The Motion Parameters
+### Get And Save The Robot Configuration
 ``` python
 .config()
 .save_config()
