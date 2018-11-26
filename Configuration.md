@@ -14,86 +14,7 @@ Some of the useful variables, that describe the robot characteristics, are store
 
 ## Format
 The configuration file is formatted in [YAML](https://en.wikipedia.org/wiki/YAML). YAML is a human-readable language and can be used in many applications where data is being stored.   
-The configuration file of the API is called `config.yaml`, and it is located in the main directory of the API. Here is a sample `config.yaml` file,
-```yaml
-# =================================================================
-# axis
-# =================================================================
-axis: 
-  # number of axes: 5 or 6
-  number: 5
-
-# =================================================================
-# unit
-# =================================================================
-unit: 
-  # inch or mm
-  length: "inch"
-
-# =================================================================
-# limit
-# =================================================================
-# all values are in deg
-limit:
-  # j0: [j0 minimum, j0 maximum]
-  j0: [-175.0, 175.0]
-  # j1: [j1 minimum, j1 maximum]
-  j1: [-175.0, 160.0]
-  # j2: [j2 minimum, j2 maximum]
-  j2: [-130.0, 130.0]
-
-# =================================================================
-# Calibration
-# =================================================================
-calibrate:
-  j0: 0
-  j1: 145
-  j2: -90
-  j3: 0
-  j4: 0
-
-# =================================================================
-# Toolhead
-# =================================================================
-toolhead:
-  # length of the toolhead is based on the unit
-  x: 1.74
-
-# =================================================================
-# speed
-# =================================================================
-default_speed:
-  xyz: 100
-  joint: 1000
-
-# =================================================================
-# jerk
-# =================================================================
-default_jerk:
-  xyz: [50 , 50, 50, 300, 300, 300]
-  joint: [300, 300, 300, 300, 300, 300] 
-
-# =================================================================
-# Motion 
-# =================================================================
-motion:
-
-  # Junction Integration Time
-  # jt:0.01 Lower limit - probably will fail
-  # jt:0.75 Good value for slower machines
-  # jt:1.00 Nominal value
-  # jt:1.20 Good value for fast machines
-  # jt:5.00 Upper limit. Absolutely will fail 
-  jt: 1
-
-  # Path control mode
-  # gpa: 0 Exact path mode, gpa:1 Exact stop mode, gpa:2 Continuous mode
-  gpa: 2
-  
-  #Chordal tolerance in mm
-  ct: 0.01   
-```
-
+The configuration file is called `config.yaml`, and it is located in the main directory of the API.
 
 ## Option 
 
@@ -106,8 +27,33 @@ This key holds the options for the axes of the robot. The available keys are:
 | number  | 5 or 6 | Number of axes in the robot |
 
 ### Unit
-In this section we define the robot unit system. By setting the unit, The available keys are:
+In this section we keep the robot unit system. By setting the unit system, every quantity with that dimension will be interpreted in the associated unit system, unless otherwise specified. For example if the length unit system is set to mm, then every quantity with the distance dimension will be interpreted in mm.  
+The available keys are:
 * `length`: The two valid length unit systems for the robot are `"mm"` and `"inch"`.
+
+| Key  | Value | Description |
+| --- | --- | --- |
+| length  | "mm" or "inch" | Unit length system  |
+
+### Limit
+Set the rotary limit for the three joints, `j0`, `j1` and `j2`. If a joint has a rotary limit `[a , b]`, then that joint can not go above `b` degree, and below `a` degree. So, setting the limits is very helpful way to make sure that robot will not crash into itself.
+* `j0` : The value is given in an array (list) of size 2, `[j0_lower_limit, j0_upper_limit]`. The first value is the lower limit, and the second value is the upper limit for the associated joint.
+* `j1` : The value is given in an array (list) of size 2, `[j1_lower_limit, j1_upper_limit]`. The first value is the lower limit, and the second value is the upper limit for the associated joint.
+* `j2` : The value is given in an array (list) of size 2, `[j2_lower_limit, j2_upper_limit]`. The first value is the lower limit, and the second value is the upper limit for the associated joint.
+
+| Key  | Value | Description |
+| --- | --- | --- |
+| `j0` | `[j0_lower_limit, j0_upper_limit]` | `-175 deg< j0_lower_limit < j0_upper_limit < 175 deg`  |
+| `j1` | `[j1_lower_limit, j1_upper_limit]` | `-175 deg< j1_lower_limit < j1_upper_limit < 175 deg`  |
+| `j2` | `[j2_lower_limit, j2_upper_limit]` | `-175 deg< j2_lower_limit < j2_upper_limit < 175 deg`  |
+
+### Calibrate
+This part holds the calibration values for the joints `j0`, `j1`, `j2`, `j3` and `j4`. By setting the calibration value we make sure that the robot always display the true values. 
+The available keys are:
+* `j0`: The calibration key for `j0` in degree.
+* `j0`: The calibration key for `j0` in degree.
+* `j0`: The calibration key for `j0` in degree.
+* `j0`: The calibration key for `j0` in degree.
 
 | Key  | Value | Description |
 | --- | --- | --- |
