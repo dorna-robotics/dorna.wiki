@@ -20,13 +20,6 @@ Each command is a [JSON object](#https://www.json.org/) with pairs of key and va
 | [`laser`](#laser)| Switch the laser on and off |
 | [`servo`](#laser)| Control the servo motor |
 
-The list of valid commands are:
- * [`move`](#move)
- * [`wait_for_input`](#wait-for-input)
- * [`output`](#output)
- * [`laser`](#laser)
- * [`servo`](#servo)
-
 Next we describe the valid commands and the parameter associated to each command. 
 
 ## Command
