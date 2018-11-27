@@ -12,6 +12,14 @@ Each command is a [JSON object](#https://www.json.org/) with pairs of key and va
 * `"command"`: The value associated to this key holds the name of the command.
 * `"prm"`: The value assigned to this key holds the parameters for that specific command.
 
+| Command name  | Description |
+| --- | --- |
+| [`move`](#move)| Move the robot from one point to another point |
+| [`wait_for_input`](#wait-for-input)| Move the robot |
+| [`output`](#output)| Control the outputs |
+| [`laser`](#laser)| Switch the laser on and off |
+| [`servo`](#laser)| Control the servo motor |
+
 The list of valid commands are:
  * [`move`](#move)
  * [`wait_for_input`](#wait-for-input)
