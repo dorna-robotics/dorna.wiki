@@ -12,7 +12,13 @@ Each command is a [JSON object](#https://www.json.org/) with pairs of key and va
 * `"command"`: The value associated to this key holds the name of the command.
 * `"prm"`: The value assigned to this key holds the parameters for that specific command.
 
-The list of valid commands are
+The list of valid commands are:
+ * [`move`](#move)
+ * [`wait_for_input`](#wait-for-input)
+ * [`output`](#output)
+ * [`laser`](#laser)
+ * [`servo`](#servo)
+
 Next we describe the valid commands and the parameter associated to each command. 
 
 ## Command
