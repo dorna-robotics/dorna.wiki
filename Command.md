@@ -62,23 +62,14 @@ move command has multiple keys in the parameter.
 
 * The positions can be given either in the joint coordinate system or the Cartesian coordinate system For better understanding, assume that the starting position is (a0, a1, a2, a3, a4) (we can do similar calculation for 6-axis), and the end position is (b0, b1, b2, b3, b4), and the position parameter is (c0, c1, c2, c3, c4).  
 If the `"movement"` parameter is 0 (absolute), then the robot moves until it reaches the end position (b0, b1, b2, b3, b4). If the `"movement"` parameter is 1 (relative position), then the final position is (b0, b1, b2, b3, b4) = (a0+c0, a1+c1, a2+c2, a3+c3, a4+c4). Also If any of the position parameters c0, c1, c2, c3, or c4 is missing, then the robot will not move in that direction. To set the (c0, c1, c2, c3, c4) we can use one of the following formats:
+  * If (c0, c1, c2, c3, c4) is in the joint coordinate system, then we can specify each coordinate with its key. `"j0": c0`, `"j1": c1`, `"j2": c2`, `"j3": c3`, `"j4": c4`. Notice that if any of the axes is missing, then the robot will not move in the direction of that axis.
+  * If (c0, c1, c2, c3, c4) is in the joint coordinate system, then we can use the key `"joint"` to set the position, `"joint": [c0, c1, c2, c3, c4]`.
+  * If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can specify each coordinate with its key. `"x": c0`, `"y": c1`, `"z": c2`, `"a": c3`, `"b": c4`. Notice that if any of the axes is missing, then the robot will not move in the direction of that axis.
+  * If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can use the key `"xyz"` to set the position, `"xyz": [c0, c1, c2, c3, c4]`.
 
-If (c0, c1, c2, c3, c4) is in the joint coordinate system, then we can simply identify each coordinate with its key. "j0": c0, "j1": c1, "j2": c2, "j3": c3, "j4": c4. Notice that if any of the axes is missing, then the robot will not move in that direction.
+![path_joint](https://docs.google.com/drawings/d/1vrCMfk-zX7SygSARPqzgH7qcNtRoIuyjFLNgaboEadk/export/png)  
+**Fig. 1:** Path equal to joint.
 
-If (c0, c1, c2, c3, c4) is in the joint coordinate system, then we can simply use the key "joint" to set the position, "joint": [c0, c1, c2, c3, c4]. Notice that if any of the axes is equal to null, then the robot will not move in that direction.
-
-If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can simply identify each coordinate with its key. "x": c0, "y": c1, "z": c2, "a": c3, "b": c4. Notice that if any of the axes is missing, then the robot will not move in that direction.
-
-If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can simply use the key "xyz" to set the position, "xyz": [c0, c1, c2, c3, c4]. Notice that if any of the axes is equal to null, then the robot will not move in that direction.
-
-<p align="center"> 
-<img src="https://docs.google.com/drawings/d/1vrCMfk-zX7SygSARPqzgH7qcNtRoIuyjFLNgaboEadk/export/png">
-</p>
-<p align="center">Move joint concept.<p align="center">
-
-<figure>
-  <img src="https://docs.google.com/drawings/d/11ih48sBvTRD3hdJDLuXl_-yj6qfG5k4oFDNXhxdKU20/export/png" alt="Trulli" style="width:100%">
-<br>
-  <figcaption>Fig.1 - Trulli, Puglia, Italy.</figcaption>
-</figure>
+![path_joint](https://docs.google.com/drawings/d/11ih48sBvTRD3hdJDLuXl_-yj6qfG5k4oFDNXhxdKU20/export/png)  
+**Fig. 2:** Path equal to line.
 
