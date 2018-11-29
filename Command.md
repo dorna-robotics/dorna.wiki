@@ -71,5 +71,14 @@ If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can si
 
 If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can simply use the key "xyz" to set the position, "xyz": [c0, c1, c2, c3, c4]. Notice that if any of the axes is equal to null, then the robot will not move in that direction.
 
-![Move_joint](hhttps://docs.google.com/drawings/d/1vrCMfk-zX7SygSARPqzgH7qcNtRoIuyjFLNgaboEadk/export/png)
+<p align="center"> 
+<img src="https://docs.google.com/drawings/d/1vrCMfk-zX7SygSARPqzgH7qcNtRoIuyjFLNgaboEadk/export/png">
+</p>
+<p align="center">Move joint concept.<p align="center">
+
+<figure>
+  <img src="https://docs.google.com/drawings/d/11ih48sBvTRD3hdJDLuXl_-yj6qfG5k4oFDNXhxdKU20/export/png" alt="Trulli" style="width:100%">
+<br>
+  <figcaption>Fig.1 - Trulli, Puglia, Italy.</figcaption>
+</figure>
 
