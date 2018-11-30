@@ -9,7 +9,7 @@
   * [Motion](#motion)
 
 ## Introduction
-Some of the main parameters, that describe the robot behavior, are stored in the configuration file.
+Some of the main parameters that describe the robot behavior are stored in the configuration file.
 The configuration file is formatted in [YAML](https://en.wikipedia.org/wiki/YAML). YAML is a human-readable language and can be used in many applications where data is being stored.   
 The configuration file is called `config.yaml`, and it is located in the main directory of the API. Each parameter is documented, so feel free to look through the files and get familiar with the parameters available to you.
 
@@ -24,7 +24,7 @@ This parameter stores the options for the axes of the robot. The available keys,
 | `number`  | `5` or `6` | Number of axes in the robot |
 
 ### Unit
-Here we keep the robot unit system. By setting the unit system, every quantity with that dimension will be interpreted in that unit system, unless otherwise specified. For example if the length unit system is set to mm, then every quantity with the distance dimension will be interpreted in mm. The available keys, and associated values are:
+In this section we set the robot unit system. By setting the unit system, every quantity with that dimension will be interpreted in that unit system, unless otherwise specified. For example if the length unit system is set to mm, then every quantity with the distance dimension will be interpreted in mm. The available keys, and associated values are:
 * `length`: The two valid length unit systems for the robot are `"mm"` and `"inch"`.
 
 | Key  | Value | Notes |
@@ -32,7 +32,7 @@ Here we keep the robot unit system. By setting the unit system, every quantity w
 | `length` | `"mm"` or `"inch"` | length unit system, default is inch |
 
 ### Limit
-This parameter, set the rotary limit for the three joints, `j0`, `j1` and `j2`. If a joint has a rotary limit `[a , b]`, then that joint can not go above `b` degree, and below `a` degree. So, setting the limits is very helpful way to make sure that the robot will not crash into itself.
+This parameter, set the rotary limit for the three joints, `j0`, `j1` and `j2`. If a joint has a rotary limit `[a , b]`, then that joint can not go above `b` degree, and below `a` degree. So, setting the limits is a very helpful way to make sure that the robot will not crash into itself.
 * `j0` : The value is given in an array (list) of size 2, `[j0_lower_limit, j0_upper_limit]`. The first value is the lower limit, and the second value is the upper limit for the associated joint.
 * `j1` : The value is given in an array (list) of size 2, `[j1_lower_limit, j1_upper_limit]`. The first value is the lower limit, and the second value is the upper limit for the associated joint.
 * `j2` : The value is given in an array (list) of size 2, `[j2_lower_limit, j2_upper_limit]`. The first value is the lower limit, and the second value is the upper limit for the associated joint.
