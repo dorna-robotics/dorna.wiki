@@ -3,6 +3,7 @@
   * [Move](#move)
   * [Wait for Input](#wait-for-input)
   * [Set IO](#set_io)
+  * [Sleep](#sleep)
 
 ## Introduction
 In this section we describe the list of valid commands available for Dorna. 
@@ -117,4 +118,17 @@ The parameter can include multiple pairs of key and value according to the follo
 ``` python
 # Set the input 1 mode to active low, output 1 value to 1, turn on the laser, and set the servo to 500   
 {"command": "set_io", "prm": {"in1mo": 0, "ou1": 1, "laser": 1, "servo": 500}}
+```
+
+### Sleep
+```json
+{"command": "sleep", "prm": }
+```
+This command suspends execution for the given number of seconds.
+The number of seconds is the value assigned to the `"prm"` key.
+
+**Example**
+``` python
+# sleep of 1.01 seconds  
+{"command": "sleep", "prm": 1.01}
 ```
