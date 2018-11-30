@@ -2,9 +2,7 @@
 * [Command](#command)
   * [Move](#move)
   * [Wait for Input](#wait-for-input)
-  * [Output](#output)
-  * [Laser](#laser)
-  * [Servo](#servo)
+  * [Set IO](#set_io)
 
 ## Introduction
 In this section we describe the list of valid commands available for Dorna. 
@@ -15,10 +13,8 @@ Each command is a [JSON object](#https://www.json.org/) with pairs of key and va
 | Command name  | Description |
 | --- | --- |
 | [`move`](#move)| Move the robot |
-| [`wait_for_input`](#wait-for-input)| Move the robot |
-| [`output`](#output)| Control the outputs |
-| [`laser`](#laser)| Switch the laser on and off |
-| [`servo`](#laser)| Control the servo motor |
+| [`wait_for_input`](#wait-for-input)| Wait for the input pattern |
+| [`set_io`](#set_io)| Set the IO |
 
 Next we describe the valid commands and the parameter associated to each command. 
 
@@ -32,15 +28,6 @@ This command moves the robot to the given point in space. During a move command
 move command has multiple keys in the parameter.
 
 **Parameter**
-
-| Key  | Value | Note |
-| --- | --- | --- |
-| `"path"`| `"joint"` or `"line"` | Required |
-| `"movement"`| `0` = absolute or `1` = relative | Required |
-| `"speed"`| `speed_value` | Optional |
-| `"jerk"`| `jerk_array`| Optional |
-| Position of the end point | Specify the position of the end point, and this can be done in various formats | Required |
-
 * `"path"` _(required) - string_: The two possible values for this key are `"joint"` or `"line"`:
   * `"joint"`: The robot moves the joints simultaneously and uniformly to get to the end point.
   * `"line"`: The motion is a linear path in the Cartesian space. This means that the tip of the toolhead follows a straight line to travel from the start point to the end point.  
@@ -67,9 +54,67 @@ If the `"movement"` parameter is 0 (absolute), then the robot moves until it rea
   * If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can specify each coordinate with its key. `"x": c0`, `"y": c1`, `"z": c2`, `"a": c3`, `"b": c4`. Notice that if any of the axes is missing, then the robot will not move in the direction of that axis.
   * If (c0, c1, c2, c3, c4) is in the Cartesian coordinate system, then we can use the key `"xyz"` to set the position, `"xyz": [c0, c1, c2, c3, c4]`.
 
+**Summary**
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"path"`| `"joint"` or `"line"` | Required |
+| `"movement"`| `0` = absolute or `1` = relative | Required |
+| `"speed"`| `speed_value` | Optional |
+| `"jerk"`| `jerk_array`| Optional |
+| Position of the end point | Specify the position of the end point, and this can be done in various formats | Required |
+
+
 ![path_joint](https://docs.google.com/drawings/d/1vrCMfk-zX7SygSARPqzgH7qcNtRoIuyjFLNgaboEadk/export/png)  
 **Fig. 1:** Path equal to joint.
 
 ![path_joint](https://docs.google.com/drawings/d/11ih48sBvTRD3hdJDLuXl_-yj6qfG5k4oFDNXhxdKU20/export/png)  
 **Fig. 2:** Path equal to line.
 
+### Wait for Input
+```json
+{"command": "wait_for_input", "prm": }
+```
+This command stops the program and waits for the inputs to match the input pattern. If the pattern appeared then the program proceeds.  
+Notice that this command only takes one input as a parameter.
+
+**Parameter**
+
+This command takes only one of the inputs: `"in1"`, `"in2"`, `"in3"` and `"in4"`. The value assigned to the key is either `0` or `1`. If the assigned value is `0`, then the robot waits for the associated input to be `0` and then continuous. If the assigned value is `1`, then the robot waits for the associated input to be `1` and then continuous. 
+
+**Example**
+``` python
+# Stops the program until input 1 is off (0), and then proceeds
+{"command": "wait_for_input", "prm": {"in1": 0}}
+
+# Stops the program until input 4 is on (1), and then proceeds 
+{"command": "wait_for_input", "prm": {"in4": 1}}
+```
+
+### Set IO
+```json
+{"command": "set_io", "prm": }
+```
+This command is able to set outputs, mode of inputs and outputs, laser and servo:
+* Set the value of any one of the outputs 1 to 4 to either `0` (off) or `1` (on).
+* Set the mode of any one of the outputs 1 to 4, and inputs 1 to 4 to either `0` (active low) or `1` (active high).
+* Turn the laser `0` (off) or `1` (off).
+* Set the value of the servo motor from `0` (all open) to `1000` (fully closed).
+
+**Parameter**
+
+The parameter can include multiple pairs of key and value according to the following table: 
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"outN"`| `0` (off) or `1` (on) | Set the value for the output `N`, for `N` from 1 to 4 |
+| `"doNmo"`| `0` (active low) or `1` (active high) | Set the mode for the output `N`, for `N` from 1 to 4 |
+| `"diNmo"`| `0` (active low) or `1` (active high) | Set the mode for the input `N`, for `N` from 1 to 4 |
+| `"laser"`| `0` (off) or `1` (on) | Turn the laser on or off |
+| `"servo"`| Any number from `0` (all open) to `1000` (all closed) | Set the servo |
+
+**Example**
+``` python
+# Set the input 1 mode to active low, output 1 value to 1, turn on the laser, and set the servo to 500   
+{"command": "set_io", "prm": {"in1mo": 0, "ou1": 1, "laser": 1, "servo": 500}}
+```
