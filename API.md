@@ -226,11 +226,8 @@ robot.halt()     # halt all the motions
 ```
 Return the general status of the Dorna object.
 
-'{"id": "0084-084a-29c6-5ad", "connection": 2, "port": "COM8", "fv": 1.21, "config": "C:\\\\Users\\\\Sadegh\\\\Desktop\\\\developing\\\\config.yaml", "state": 0}'
-
-
 **Return**  
-Return a [JSON object][json]. The returned object contains pairs of key and value assigned to it. If a value assigned to a key is `null`, then the status of that key is unknown.
+A [JSON object][json] that contains pairs of key and value assigned to it. If a value assigned to a key is `null`, then the status of that key is unknown.
 * `"id"`: The id of the robot in string format, or `null`.
 * `"connection"`: The connection status of the robot. Either `0`, `1`, or `2`.
   * `0`: The Dorna object is disconnected from the robot.
@@ -244,18 +241,11 @@ Return a [JSON object][json]. The returned object contains pairs of key and valu
   * `1`: The robot is running some commands.
   * `null`: The state is unknown.
   
-**Return**
-* Return the the current job in a JSON format via .job.
-
 **Example**
 ```python
-robot.halt()     # halt all the motions
-'{"id": 19, "fulfill": true, "status": "processing", "commands": [{"command": "halt", "command_id": 0, "job_id": 19, "status": null, "message": null}]}'
+robot.device()
+# '{"id": "0084-084a-29c6-5ad", "connection": 2, "port": "COM8", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}'
 ```
-
-
-
-
 
 ## Homing
 
