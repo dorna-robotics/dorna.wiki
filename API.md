@@ -35,7 +35,7 @@
 ## Initialization
 For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|Configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
 
-### Creating A Dorna Object 
+### Creating a Dorna Object 
 ``` python
 # create a Dorna object
 Dorna(config_path = None)
@@ -67,7 +67,7 @@ After initialization step, we need to establish a communication link between th
 ```
 
 **Return**
-* Return the name of all available USB ports in a JSON list.
+* Return the name of all available USB ports in a [JSON array][json] format.
 
 **Example**
 ```python
@@ -323,3 +323,6 @@ The only difference is that the `prm` parameter can also be given in a JSON obje
 ```python
 ???
 ```
+
+[json]: https://www.json.org/
+[configuration]: http://slashdot.org
