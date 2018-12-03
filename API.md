@@ -226,7 +226,8 @@ robot.halt()     # halt all the motions
 ```
 Return the general status of the Dorna object.
 
-**Return**  
+**Return**
+
 A [JSON object][json] that contains pairs of key and value assigned to it. If a value assigned to a key is `null`, then the status of that key is unknown.
 * `"id"`: The id of the robot in string format, or `null`.
 * `"connection"`: The connection status of the robot. Either `0`, `1`, or `2`.
@@ -246,6 +247,57 @@ A [JSON object][json] that contains pairs of key and value assigned to it. If a 
 robot.device()
 # '{"id": "0084-084a-29c6-5ad", "connection": 2, "port": "COM8", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}'
 ```
+
+**Summary**
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"id"`| string or `null` | id of the robot |
+| `"connection"`| `0` = disconnected, `1` = connecting or `2` = connected | the connection status |
+| `"port"`| string or `null` | USB port name |
+| `"fv"`| number or `null` | firmware version |
+| `"config"`| string or `null` | path to the configuration file |
+| `"state"`|  `0` = finished, `1` = running or `null` | state of the robot |
+
+### Position
+``` python
+.position(space = "joint")
+```
+Return the general status of the Dorna object.
+
+**Return**
+
+A [JSON object][json] that contains pairs of key and value assigned to it. If a value assigned to a key is `null`, then the status of that key is unknown.
+* `"id"`: The id of the robot in string format, or `null`.
+* `"connection"`: The connection status of the robot. Either `0`, `1`, or `2`.
+  * `0`: The Dorna object is disconnected from the robot.
+  * `1`: The Dorna object is connecting to the robot.
+  * `2`: The Dorna object is connected to the robot.
+* `"port"`: The name of the USB port in string format, or `null`.
+* `"fv"`: The firmware version of the robot in number format, or `null`.
+* `"config"`: Path to the [configuration file][configuration] in string format, or `null`.
+* `"state"`: State of the robot. Either `0`, `1` or `null`:
+  * `0`: The robot has finished all the commands. 
+  * `1`: The robot is running some commands.
+  * `null`: The state is unknown.
+  
+**Example**
+```python
+robot.device()
+# '{"id": "0084-084a-29c6-5ad", "connection": 2, "port": "COM8", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}'
+```
+
+**Summary**
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"id"`| string or `null` | id of the robot |
+| `"connection"`| `0` = disconnected, `1` = connecting or `2` = connected | the connection status |
+| `"port"`| string or `null` | USB port name |
+| `"fv"`| number or `null` | firmware version |
+| `"config"`| string or `null` | path to the configuration file |
+| `"state"`|  `0` = finished, `1` = running or `null` | state of the robot |
+
 
 ## Homing
 
