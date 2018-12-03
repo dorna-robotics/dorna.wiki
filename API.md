@@ -7,7 +7,7 @@
   * [Pause Commands](#pause-commands)
   * [Halt Robot](#halt-robot)
 * [Property](#property)
-  * [General Status](#General-Status)
+  * [General status](#General-Status)
   * [Position](#Position)
   * [IO Status](#IO-Status)
   * [Commands Status](#Commands-Status)
@@ -220,6 +220,42 @@ robot.halt()     # halt all the motions
 ```
 
 ## Property
+### General status
+``` python
+.device()
+```
+Return the general status of the Dorna object.
+
+'{"id": "0084-084a-29c6-5ad", "connection": 2, "port": "COM8", "fv": 1.21, "config": "C:\\\\Users\\\\Sadegh\\\\Desktop\\\\developing\\\\config.yaml", "state": 0}'
+
+
+**Return**  
+Return a [JSON object][json]. The returned object contains pairs of key and value assigned to it. If a value is `null` then the value is unknown.
+* `"id"`: The id of the robot in string format, or `null`.
+* `"connection"`: The connection status of the robot. Either `0`, `1`, or `2`.
+  * `0`: The Dorna object is disconnected from the robot.
+  * `1`: The Dorna object is connecting to the robot.
+  * `2`: The Dorna object is connected to the robot.
+* `"port"`: The name of the USB port that the robot is connected to, or `null`.
+* `"fv"`: The firmware version of the robot.
+* `"config"`: Path to the [configuration file][configuration].
+* `"state"`: State of the robot. Either `0` or `1`:
+  * `0`: The robot has finished all the commands. 
+  * `1`: The robot is running some commands.
+  * `null`: The state is unknown.
+  
+**Return**
+* Return the the current job in a JSON format via .job.
+
+**Example**
+```python
+robot.halt()     # halt all the motions
+'{"id": 19, "fulfill": true, "status": "processing", "commands": [{"command": "halt", "command_id": 0, "job_id": 19, "status": null, "message": null}]}'
+```
+
+
+
+
 
 ## Homing
 
