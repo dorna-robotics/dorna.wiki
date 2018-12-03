@@ -230,16 +230,16 @@ Return the general status of the Dorna object.
 
 
 **Return**  
-Return a [JSON object][json]. The returned object contains pairs of key and value assigned to it. If a value is `null` then the value is unknown.
+Return a [JSON object][json]. The returned object contains pairs of key and value assigned to it. If a value assigned to a key is `null`, then the status of that key is unknown.
 * `"id"`: The id of the robot in string format, or `null`.
 * `"connection"`: The connection status of the robot. Either `0`, `1`, or `2`.
   * `0`: The Dorna object is disconnected from the robot.
   * `1`: The Dorna object is connecting to the robot.
   * `2`: The Dorna object is connected to the robot.
-* `"port"`: The name of the USB port that the robot is connected to, or `null`.
-* `"fv"`: The firmware version of the robot.
-* `"config"`: Path to the [configuration file][configuration].
-* `"state"`: State of the robot. Either `0` or `1`:
+* `"port"`: The name of the USB port in string format, or `null`.
+* `"fv"`: The firmware version of the robot in number format, or `null`.
+* `"config"`: Path to the [configuration file][configuration] in string format, or `null`.
+* `"state"`: State of the robot. Either `0`, `1` or `null`:
   * `0`: The robot has finished all the commands. 
   * `1`: The robot is running some commands.
   * `null`: The state is unknown.
