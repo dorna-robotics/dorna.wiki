@@ -33,7 +33,7 @@
   * [Servo](#servo)
 
 ## Initialization
-For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default configuration, but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
+For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [configuration](configuration.md), but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
 
 ### Creating A Dorna Object 
 ``` python
