@@ -9,8 +9,8 @@
 * [Property](#property)
   * [General status](#General-Status)
   * [Position](#Position)
-  * [IO Status](#IO-Status)
-  * [Commands Status](#Commands-Status)
+  * [IO status](#IO-Status)
+  * [Commands status](#Commands-Status)
 * [Homing](#homing)
   * [Homing Status of The Joints](#Homing-Status-Of-The-Joints)
   * [Homing](#Homing)
@@ -263,41 +263,33 @@ robot.device()
 ``` python
 .position(space = "joint")
 ```
-Return the general status of the Dorna object.
+Return the current position of the robot in a [JSON array][json] format. The potion can be returned either in the [joint coordinate system][joint_coordinate] or the [Cartesian coordinate system][xyz_coordinate] (xyz coordinate system).   
+
+**Input**
+
+The `.position` method takes one optional input called `space`. The `space` variable specifies the coordinate system of the returned position. If the input `space` is not set then by default `space` is equal to `"joint"`.
+* `space` _(optional) - string_: The coordinate system of the returned position, and it can be either `"joint"` (the default value), or `"xyz"`:
+  * `"joint"`: Return the position of the robot in the [joint coordinate system][joint_coordinate].
+  * `"xyz"`: Return the position of the robot in the [Cartesian coordinate system][xyz_coordinate] (xyz coordinate system).  
 
 **Return**
 
-A [JSON object][json] that contains pairs of key and value assigned to it. If a value assigned to a key is `null`, then the status of that key is unknown.
-* `"id"`: The id of the robot in string format, or `null`.
-* `"connection"`: The connection status of the robot. Either `0`, `1`, or `2`.
-  * `0`: The Dorna object is disconnected from the robot.
-  * `1`: The Dorna object is connecting to the robot.
-  * `2`: The Dorna object is connected to the robot.
-* `"port"`: The name of the USB port in string format, or `null`.
-* `"fv"`: The firmware version of the robot in number format, or `null`.
-* `"config"`: Path to the [configuration file][configuration] in string format, or `null`.
-* `"state"`: State of the robot. Either `0`, `1` or `null`:
-  * `0`: The robot has finished all the commands. 
-  * `1`: The robot is running some commands.
-  * `null`: The state is unknown.
-  
+The `.position` method returns the position of the robot in a [JSON array][json] format. The length of the returned array depends on the robot number of axis.
+* If `space = "joint"`, then `.positon` returns the position in the [joint coordinate system][joint_coordinate] in the form of `[j0, j1, j2, j3, j4]` or `[j0, j1, j2, j3, j4, j5]` for a robot with five or six axes, respectively.
+* If `space = "xyz"`, then `.position` returns the position in the [Cartesian coordinate system][joint_coordinate] in the form of `[x, y, z, a, b]` or `[x, y, z, a, b, c]` for a robot with five or six axes, respectively.
+
 **Example**
 ```python
-robot.device()
-# '{"id": "0084-084a-29c6-5ad", "connection": 2, "port": "COM8", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}'
+# position in the joint coordinate system
+robot.position()
+# '[0, 0, 0, 0.0, 0.0]'
+# j0 = 0, j1 = 0, j2 = 0, j3 = 0, j4 = 0 
+
+# position in the Cartesian coordinate system
+robot.position("xyz")
+# '[19.499, 0.0, 8.111, 0.0, 0.0]'
+# x = 19.499, y = 0.0, z = 8.111, a = 0.0, b = 0.0
 ```
-
-**Summary**
-
-| Key  | Value | Note |
-| --- | --- | --- |
-| `"id"`| string or `null` | id of the robot |
-| `"connection"`| `0` = disconnected, `1` = connecting or `2` = connected | the connection status |
-| `"port"`| string or `null` | USB port name |
-| `"fv"`| number or `null` | firmware version |
-| `"config"`| string or `null` | path to the configuration file |
-| `"state"`|  `0` = finished, `1` = running or `null` | state of the robot |
-
 
 ## Homing
 
@@ -413,3 +405,5 @@ The only difference is that the `prm` parameter can also be given in a JSON obje
 [json]: https://www.json.org/
 [configuration]: configuration
 [bossa]: http://www.shumatech.com/web/products/bossa
+[joint_coordinate]: https://www.dorna.ai/help/coordinate-system
+[xyz_coordinate]: https://www.dorna.ai/help/coordinate-system
