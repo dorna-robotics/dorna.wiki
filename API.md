@@ -33,7 +33,7 @@
   * [Servo](#servo)
 
 ## Initialization
-For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [configuration](configuration.md), but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
+For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|Configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
 
 ### Creating A Dorna Object 
 ``` python
@@ -41,21 +41,25 @@ For interacting with the API, the first step is to create and initialize a new 
 Dorna(config_path = None)
 ```
 **Input**
-* `config_path` _(optional) - string_: Path to the configuration file.
+* `config_path` _(optional) - string_: Path to a customized [[configuration file|Configuration]].
 
 **Return**
 * An instance of Dorna class.
 
 **Example**
 ```python
-from dorna import Dorna                     # import Dorna class
-robot = Dorna()                             # create a Dorna object, called robot
+# import Dorna class
+from dorna import Dorna
+
+# create a Dorna object and name it robot
+robot = Dorna()
+
 # or
-#robot = Dorna("path_to_customized_config.yaml")
+#robot = Dorna("path_to_a_customized_config.yaml")
 ```
 
 ## Connection
-After initialization, we need to establish a communication link between the Dorna object and the robot. There are set of methods available for this purpose. 
+After initialization step, we need to establish a communication link between the Dorna object and the robot controller box. There are set of methods available for this purpose. 
 
 ### Listing USB Ports 
 ``` python
