@@ -6,7 +6,7 @@
   * [Play Commands](#play-commands)
   * [Pause Commands](#pause-commands)
   * [Halt Robot](#halt-robot)
-* [Properties](#properties)
+* [Property](#property)
   * [General Status](#General-Status)
   * [Position](#Position)
   * [IO Status](#IO-Status)
@@ -33,7 +33,7 @@
   * [Servo](#servo)
 
 ## Initialization
-For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|Configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
+For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
 
 ### Creating a Dorna Object 
 ``` python
@@ -41,7 +41,7 @@ For interacting with the API, the first step is to create and initialize a new 
 Dorna(config_path = None)
 ```
 **Input**
-* `config_path` _(optional) - string_: Path to a customized [[configuration file|Configuration]].
+* `config_path` _(optional) - string_: Path to a customized [[configuration|configuration]].
 
 **Return**
 * An instance of Dorna class.
@@ -71,42 +71,50 @@ After initialization step, we need to establish a communication link between th
 
 **Example**
 ```python
-robot.port_list()    # name of all USB ports
+# list all USB ports
+robot.port_list()
 #'["COM1", "COM15"]'
 ```
 
 ### Updating Firmware 
 ``` python
-.update_firmware (port_name = None , firmware_path = None)
+.update_firmware(port_name = None , firmware_path = None)
 ```
 
-Update the firmware of the robot connected to the selected port (`port_name`), with the new firmware file located at `firmware_path`.  
-Note that the firmware update process can take few minutes. You can obtain the status of this process by calling the .log method in a separate thread.
+Update and install a new firmware to the robot connected to the robot.
+
+**Notice**: In the Linux systems, make sure to install the [BOSSA utility software][bossa] before running the `update_firmware` method. For installing the BOSSA run the following command in the terminal  
+```bash
+sudo apt-get install bossa-cli
+```   
 
 **Input**
-* `port_name` _(optional) - string_: Name of the USB port connected to the robot. If no USB port is passed as a parameter, then the Dorna object automatically find the first valid USB port, and update the associated robot.
+* `port_name` _(optional) - string_: Name of the USB port connected to the robot. If no USB port is passed as an argument, then the Dorna object automatically finds the first valid USB port, and updates the robot connect to that port.
 * `firmware_path` _(optional) - string_: Path to the firmware binary file (.bin file). If the firmware path is not given, then the default firmware that comes with the API package will be installed.
 
 **Return**
-* JSON dictionary: `'{"status": status , "message" : message}'`
-  * `status`: If the update process is successful then the `status` is 0, otherwise it is 100.
-  * `message`: A string message that provides additional information about the update process.
+* A [JSON object][json] with two keys `"status"` and `"message"`:
+  * `"status"`: If the update process is successful then the value assigned to the `"status"` is `0`, otherwise it is `100`.
+  * `"message"`: A string message that provides additional information about the update process.
 
 **Example**
 ```python
-robot.update_firmware()           # Robot is connected to COM1
+# Robot is connected to COM1
+robot.update_firmware()
 #'{"status": 0, "message": "firmware updated"}'
-# or
-robot.update_firmware(port_name = "COM15")  # the robot is connected to COM1
+
+# another example
+# the robot is connected to COM1
+robot.update_firmware(port_name = "COM15")
 #'{"status": 100, "message": "USB port stopped working, try again"}'
 ```
 
-### Connecting To The Robot 
+### Connecting to The Robot 
 ``` python
 .connect(port_name = None)
 ```
-Connect the Dorna object to the robot via USB port, and return the robot status in a JSON dictionary.  
-Note that the connection process can take few seconds. During this period the robot status is "connecting". If the connection is successful, then the status changes to "connect". If the connection is not successful for any reason, then the status changes to "disconnect". 
+Establish the connection between the Dorna object and the robot.
+Note that the connection process can take few seconds. By calling this method, If the connection is successful, the state of the robot changes to . If the connection is not successful for any reason, then the status changes to "disconnect". 
 
 **Input**
 * `port_name` _(optional) - string_: Name of the robot USB port, in string format. If the `port_name` is not given, then the API automatically looks for the proper USB port, and connects to the first available robot.
@@ -325,4 +333,5 @@ The only difference is that the `prm` parameter can also be given in a JSON obje
 ```
 
 [json]: https://www.json.org/
-[configuration]: http://slashdot.org
+[configuration]: configuration
+[bossa]: http://www.shumatech.com/web/products/bossa
