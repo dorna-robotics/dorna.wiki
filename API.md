@@ -295,7 +295,7 @@ robot.position("xyz")
 ``` python
 .io()
 ```
-Return the general status of the IO (inputs, outputs, laser, servo).
+Return the IO status of the robot (inputs, outputs, laser, servo).
 
 **Return**
 
