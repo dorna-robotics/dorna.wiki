@@ -40,8 +40,6 @@ For interacting with the API, the first step is to create and initialize a new 
 # create a Dorna object
 Dorna(config_path = None)
 ```
-Create a Dorna object.
-
 **Input**
 * `config_path` _(optional) - string_: Path to the configuration file.
 
