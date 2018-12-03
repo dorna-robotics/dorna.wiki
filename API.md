@@ -291,6 +291,32 @@ robot.position("xyz")
 # x = 19.499, y = 0.0, z = 8.111, a = 0.0, b = 0.0
 ```
 
+### IO status
+``` python
+.io()
+```
+Return the general status of the IO (inputs, outputs, laser, servo).
+
+**Return**
+
+The `.position` method returns the position of the robot in a [JSON array][json] format. The length of the returned array depends on the robot number of axis.
+* If `space = "joint"`, then `.positon` returns the position in the [joint coordinate system][joint_coordinate] in the form of `[j0, j1, j2, j3, j4]` or `[j0, j1, j2, j3, j4, j5]` for a robot with five or six axes, respectively.
+* If `space = "xyz"`, then `.position` returns the position in the [Cartesian coordinate system][joint_coordinate] in the form of `[x, y, z, a, b]` or `[x, y, z, a, b, c]` for a robot with five or six axes, respectively.
+
+**Example**
+```python
+# position in the joint coordinate system
+robot.position()
+# '[0, 0, 0, 0.0, 0.0]'
+# j0 = 0, j1 = 0, j2 = 0, j3 = 0, j4 = 0 
+
+# position in the Cartesian coordinate system
+robot.position("xyz")
+# '[19.499, 0.0, 8.111, 0.0, 0.0]'
+# x = 19.499, y = 0.0, z = 8.111, a = 0.0, b = 0.0
+```
+
+
 ## Homing
 
 ## Configuration
