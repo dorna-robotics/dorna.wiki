@@ -159,25 +159,29 @@ robot.terminate()
 
 ## Send command to the robot
 After a successful connection, the robot is ready to receive and execute commands.
-Each [command][command] is a [JSON object][json] with three main key (for more information on list of valid commands, visit the [command section][command): 
-* `"command"`: Name of the command
-* `"prm"`: Parameters associated to the command
+Each [command][command] is a [JSON object][json] with three main key (for more information on the list of valid commands, visit the [command section][command]): 
+* `"command"`: Name of the command.
+* `"prm"`: Parameters associated to the command.
 * `"fulfill"`: Whether to ignore error in this command (`True`), or pause if any error happened (`False`).
 
-Each Dorna object has a queue (submitted queue) which responsible for holding submitted commands. Submitted commands seat in the submitted queue and wait  and will be sent to the robot one by one. In Dorna, we can group multiple commands together as an [array][json] (list), and feed them all to the submitted queue, instead of sending them one by one. After the robot runs the commands one by one and sequentially. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.  
-After submitting a command the API assign additional keys to the each command, in addition to the initial keys. The keys, and the value assign to them are (including the initial keys):
+Each Dorna object has a queue (submission queue) which responsible for holding submitted commands. Submitted commands seat in the submitted queue, and will be sent to the robot one by one.  
+After submitting commands, the API assign additional keys to each command, in addition to the initial keys. The keys, and the value assign to them are (including the initial keys):
 * `"command"`
 * `"prm"`
 * `"fulfill"`
-* `"id"`: A unique id number assign to each individual command. Ids are not continuous, but they are increasing numbers. Using the id number we can track each command in real time. 
-* `"error"`: Error number associated to the command. `0` means no error (default), and anything nonzero represents an error during the processing and running state of the command. 
+* `"id"`: A unique id number assign to each individual command. Ids are not continuous, but they are increasing non negative integer numbers. Using the id number we can track each individual command in real time. 
+* `"error"`: Error number associated to the command. `0` means no error (default), and anything nonzero represents an error during `state = 2` (see Fig. 1). 
 * `"message"`: Holds the error message. 
-* `"state"`: Keep track of the command state. Each command has three main states. This key holds the state number of the command:
+* `"state"`: State of the command. Each command has three main states. This key holds the state number of the command (see Fig. 1):
   * `0`: The command has not been processed by the robot yet.
   * `1`: The command is being processed by the Robot.
   * `2`: The command process has been finished. 
 
-Here are the main methods, for playing, pausing, and halting commands.
+![path_joint](https://docs.google.com/drawings/d/1s6FH_5TaeAicAaUKGVBdbFQiSPWlpYGP3bINgtUZ7bs/export/png)  
+**Fig. 1:** The general architecture of a command submission. First a command is submitted, and it goes into a submission queue and waits there for its turn (state 0). The robot takes, processes and executes the command (state 1). Finally, when the execution of a command is over then the command process is done (state 2).
+
+In Dorna, we can group multiple commands together as an [array][json] (list), and feed them all to the submitted queue, instead of sending them one by one. After the robot runs the commands one by one and sequentially. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
+
 
 ### Playing Commands 
 ``` python
