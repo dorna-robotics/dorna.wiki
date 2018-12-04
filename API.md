@@ -1,11 +1,11 @@
 * [Initialization](#initialization)
-  * [Creating a Dorna Object](#creating-a-dorna-object)
+  * [Creating a Dorna object](#creating-a-dorna-object)
 * [Connection](#connection)
-  * [Listing USB Ports](#listing-usb-ports)
-* [Send Command to The Robot](#send-command-to-the-robot)
-  * [Play Commands](#play-commands)
-  * [Pause Commands](#pause-commands)
-  * [Halt Robot](#halt-robot)
+  * [Listing USB ports](#listing-usb-ports)
+* [Send commands to the robot](#send-command-to-the-robot)
+  * [Play commands](#play-commands)
+  * [Pause commands](#pause-commands)
+  * [Halt robot](#halt-robot)
 * [Property](#property)
   * [General status](#General-Status)
   * [Position](#Position)
@@ -35,9 +35,8 @@
 ## Initialization
 For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
 
-### Creating a Dorna Object 
+### Creating a Dorna object 
 ``` python
-# create a Dorna object
 Dorna(config_path = None)
 ```
 **Input**
@@ -61,7 +60,7 @@ robot = Dorna()
 ## Connection
 After initialization step, we need to establish a communication link between the Dorna object and the robot controller box. There are set of methods available for this purpose. 
 
-### Listing USB Ports 
+### Listing USB ports 
 ``` python
 .port_list()
 ```
@@ -76,7 +75,7 @@ robot.port_list()
 #'["COM1", "COM15"]'
 ```
 
-### Updating Firmware 
+### Updating firmware 
 ``` python
 .update_firmware(port_name = None , firmware_path = None)
 ```
