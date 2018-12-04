@@ -295,25 +295,25 @@ robot.position("xyz")
 ``` python
 .io()
 ```
-Return the IO status of the robot (inputs, outputs, laser, servo).
+Return the current IO status of the robot. This includes the value of: inputs, mode of inputs, outputs, mode of outputs, laser and servo.
 
 **Return**
 
-The `.position` method returns the position of the robot in a [JSON array][json] format. The length of the returned array depends on the robot number of axis.
-* If `space = "joint"`, then `.positon` returns the position in the [joint coordinate system][joint_coordinate] in the form of `[j0, j1, j2, j3, j4]` or `[j0, j1, j2, j3, j4, j5]` for a robot with five or six axes, respectively.
-* If `space = "xyz"`, then `.position` returns the position in the [Cartesian coordinate system][joint_coordinate] in the form of `[x, y, z, a, b]` or `[x, y, z, a, b, c]` for a robot with five or six axes, respectively.
+The `.io()` method returns all these status in a [JSON object][json] format. The keys and the values assigned to them are listed here:
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"outN"`| `0` = off, `1` = on, `null` = unknown | Get the value for the output `N`, for `N` from 1 to 4 |
+| `"doNmo"`| `0`= active low, `1` = active high, `null` = unknown | Get the mode for the output `N`, for `N` from 1 to 4 |
+| `"inN"`| `0` = off, `1` = on, `null` = unknown | Get the value for the input `N`, for `N` from 1 to 4 |
+| `"diNmo"`| `0`= active low, `1` = active high, `null` = unknown | Get the mode for the input `N`, for `N` from 1 to 4 |
+| `"laser"`| `0` = off, `1` = on, `null` = unknown | Get the laser status |
+| `"servo"`| Any number from `0` (all open) to `1000` (all closed), or `null` = unknown | Get the servo value |
 
 **Example**
 ```python
-# position in the joint coordinate system
-robot.position()
-# '[0, 0, 0, 0.0, 0.0]'
-# j0 = 0, j1 = 0, j2 = 0, j3 = 0, j4 = 0 
-
-# position in the Cartesian coordinate system
-robot.position("xyz")
-# '[19.499, 0.0, 8.111, 0.0, 0.0]'
-# x = 19.499, y = 0.0, z = 8.111, a = 0.0, b = 0.0
+robot.io()
+# '{"out1": 1, "out2": 1, "out3": 1, "out4": 1, "in1": 0, "in2": 0, "in3": 0, "in4": 1, "do1mo": 1, "do2mo": 1, "do3mo": 1, "do4mo": 1, "di1mo": 0, "di2mo": 0, "di3mo": 0, "di4mo": 1, "servo": 550, "laser": 1}'
 ```
 
 
