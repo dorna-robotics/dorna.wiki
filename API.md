@@ -2,7 +2,7 @@
   * [Creating a Dorna object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB ports](#listing-usb-ports)
-* [Send commands to the robot](#send-command-to-the-robot)
+* [Send command to the robot](#send-command-to-the-robot)
   * [Play commands](#play-commands)
   * [Pause commands](#pause-commands)
   * [Halt robot](#halt-robot)
@@ -157,24 +157,33 @@ Dorna object runs multiple threads in the background. So, It is necessary to ru
 robot.terminate()
 ```
 
-## Sending Commands
-After a successful connection, robot is ready to run and execute commands. In Dorna, we can group multiple commands together in a list, and feed them all to the robot, instead of sending them one by one. When you send commands in a list, the robot runs them one by one and sequentially. For those who are familiar with the Dorna software, each list of commands is similar to a single script with multiple lines of commands.
-After submitting a list of commands to the robot, you can not do any modification to these commands, except halting the process, and stop the robot.
-Each list of commands has a life cycle, and the cycle is formed from multiple states. At each moment a list of commands has one of the following states: 
-Submitted: When user successfully submits a set of commands to the robot. This is when the life cycle of this set of commands starts.
-Processing: After submission of the the list, the robot starts processing and performing tasks based on the commands in the list.
-Completing: This is when all the tasks are over, and the Dorna object is listening to the robot for a confirmation. 
-Completed: This when the completion is confirmed and all tasks are done, and the list of commands is finished.
-Ended: If before completion of the list (state 4, completed) any interruption happens (connection fails, new list submission, halt,...), then the list ends abruptly.
-At each moment, only one list of commands can be processed by the robot. For example, if there is list running and processing by the robot, say job_1, and we submit another list, say job_2, while job_1 is still running by the robot, we actually force job_1 to end, and begin processing job_2.
-So, if you care about the current set of commands running by the robot, always check their status using .job, before submitting commands.
-Here are the main methods, for submitting, reading, and stopping commands.
+## Send command to the robot
+After a successful connection, the robot is ready to receive and execute commands.
+Each [command][command] is a [JSON object][json] with three main key (for more information on list of valid commands, visit the [command section][command): 
+* `"command"`: Name of the command
+* `"prm"`: Parameters associated to the command
+* `"fulfill"`: Whether to ignore error in this command (`True`), or pause if any error happened (`False`).
+
+Each Dorna object has a queue (submitted queue) which responsible for holding submitted commands. Submitted commands seat in the submitted queue and wait  and will be sent to the robot one by one. In Dorna, we can group multiple commands together as an [array][json] (list), and feed them all to the submitted queue, instead of sending them one by one. After the robot runs the commands one by one and sequentially. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.  
+After submitting a command the API assign additional keys to the each command, in addition to the initial keys. The keys, and the value assign to them are (including the initial keys):
+* `"command"`
+* `"prm"`
+* `"fulfill"`
+* `"id"`: A unique id number assign to each individual command. Ids are not continuous, but they are increasing numbers. Using the id number we can track each command in real time. 
+* `"error"`: Error number associated to the command. `0` means no error (default), and anything nonzero represents an error during the processing and running state of the command. 
+* `"message"`: Holds the error message. 
+* `"state"`: Keep track of the command state. Each command has three main states. This key holds the state number of the command:
+  * `0`: The command has not been processed by the robot yet.
+  * `1`: The command is being processed by the Robot.
+  * `2`: The command process has been finished. 
+
+Here are the main methods, for playing, pausing, and halting commands.
 
 ### Playing Commands 
 ``` python
 .play (commands , append = True)
 ```
-Use this method to submit a set of commands. If the submission is successful then it will return a JSON dictionary via .job. Otherwise, it will return a JSON dictionary with "id" = null.
+Use this method to submit a set of commands. If the submission is successful then it will return a JSON dictionary via `.command`. Otherwise, it will return a [JSON object] with "id" = null.
 
 **Input**
 * nput has two main parameters, job and fulfill:
@@ -459,6 +468,7 @@ The only difference is that the `prm` parameter can also be given in a JSON obje
 
 [json]: https://www.json.org/
 [configuration]: configuration
+[command]: command
 [bossa]: http://www.shumatech.com/web/products/bossa
 [joint_coordinate]: https://www.dorna.ai/help/coordinate-system
 [xyz_coordinate]: https://www.dorna.ai/help/coordinate-system
