@@ -10,7 +10,7 @@
   * [General status](#General-Status)
   * [Position](#Position)
   * [IO status](#IO-Status)
-  * [Commands status](#Commands-Status)
+  * [Command status](#Command-status)
 * [Homing](#homing)
   * [Homing Status of The Joints](#Homing-Status-Of-The-Joints)
   * [Homing](#Homing)
@@ -315,6 +315,36 @@ The `.io()` method returns all these status in a [JSON object][json] format. The
 robot.io()
 # '{"out1": 1, "out2": 1, "out3": 1, "out4": 1, "in1": 0, "in2": 0, "in3": 0, "in4": 1, "do1mo": 1, "do2mo": 1, "do3mo": 1, "do4mo": 1, "di1mo": 0, "di2mo": 0, "di3mo": 0, "di4mo": 1, "servo": 550, "laser": 1}'
 ```
+
+### Command status
+``` python
+.command(*prm)
+```
+{"id": 2, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{line:n}"}
+
+
+Return the current IO status of the robot. This includes the value of: inputs, mode of inputs, outputs, mode of outputs, laser and servo.
+
+**Return**
+
+The `.io()` method returns all these status in a [JSON object][json] format. The keys and the values assigned to them are listed here:
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"outN"`| `0` = off, `1` = on, `null` = unknown | Get the value for the output `N`, for `N` from 1 to 4 |
+| `"doNmo"`| `0`= active low, `1` = active high, `null` = unknown | Get the mode for the output `N`, for `N` from 1 to 4 |
+| `"inN"`| `0` = off, `1` = on, `null` = unknown | Get the value for the input `N`, for `N` from 1 to 4 |
+| `"diNmo"`| `0`= active low, `1` = active high, `null` = unknown | Get the mode for the input `N`, for `N` from 1 to 4 |
+| `"laser"`| `0` = off, `1` = on, `null` = unknown | Get the laser status |
+| `"servo"`| Any number from `0` (all open) to `1000` (all closed), or `null` = unknown | Get the servo value |
+
+**Example**
+```python
+robot.io()
+# '{"out1": 1, "out2": 1, "out3": 1, "out4": 1, "in1": 0, "in2": 0, "in3": 0, "in4": 1, "do1mo": 1, "do2mo": 1, "do3mo": 1, "do4mo": 1, "di1mo": 0, "di2mo": 0, "di3mo": 0, "di4mo": 1, "servo": 550, "laser": 1}'
+```
+
+
 
 
 ## Homing
