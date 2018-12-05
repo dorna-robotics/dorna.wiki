@@ -19,7 +19,7 @@
 * [Configuration](#configuration)
   * [Robot Configuration](#robot-configuration)
   * [Number of axes](#number-of-axes)
-  * [Unit System](#Get-And-Set-The-Robot-Unit-System)
+  * [Unit System](#unit-system)
   * [Joints limit](#Joints-limit)
   * [Toolhead](#Toolhead)
   * [Default Speed](#Default-Speed)
@@ -283,7 +283,7 @@ The `.position` method takes one optional input called `space`. The `space` vari
 
 **Return**
 
-The `.position` method returns the position of the robot in a [JSON array][json] format. The length of the returned array depends on the robot number of axis.
+The `.position` method returns the position of the robot in a [JSON array][json] format. The length of the returned array depends on the number of axes in the robot.
 * If `space = "joint"`, then `.positon` returns the position in the [joint coordinate system][joint_coordinate] in the form of `[j0, j1, j2, j3, j4]` or `[j0, j1, j2, j3, j4, j5]` for a robot with five or six axes, respectively.
 * If `space = "xyz"`, then `.position` returns the position in the [Cartesian coordinate system][joint_coordinate] in the form of `[x, y, z, a, b]` or `[x, y, z, a, b, c]` for a robot with five or six axes, respectively.
 
@@ -467,7 +467,7 @@ Write and save the robot config (`.config`) in a [configuration file][configurat
 ``` python
 .axis()
 ```
-Returns the number of axes in the robot in a [JSON object][json] format. A Dorna robot has either `5` or `6` axes:
+Return the number of axes in the robot in a [JSON object][json] format. A Dorna robot has either `5` or `6` axes.
  
 ``` python
 .set_axis(prm)
@@ -484,21 +484,52 @@ robot.axis()
 robot.set_axis({"number": 6})
 # '{"axis": {"number": 6}}' 
 ```
-### Get And Set The Robot Unit System 
+### Unit system 
 ``` python
 .unit()
-.set_unit()
 ```
-### Get And Set The Robot Joint limits 
+Return the unit system of the robot in a [JSON object][json] format.
+ 
+``` python
+.set_unit(prm)
+```
+Set the unit system of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
+The input format is `{"length": l_unit}`, where the `l_unit` is the length unit system and it is either `"mm"` or `"inch"`.  
+The method returns the unit information via `.unit`.
+
+**Example**
+``` python
+robot.unit()
+# '{"unit": {"length": "inch"}}'
+
+robot.set_unit({"length": "mm"})
+# '{"unit": {"length": "mm"}}'
+```
+
+### Joints limit 
 ``` python
 .limit()
-.set_limit()
 ```
-### Calibrate The Robot 
+Return the robot joints limit in a [JSON object][json] format.
+ 
 ``` python
-.calibrate()
+.set_limit(prm)
 ```
-### Get And Set The Toolhead 
+Set the joints limit of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
+The input is a set of joints `"j0"`, `"j1"` and `"j2"`, and the value assigned to each joint is an array of size 2 with the lower and upper limits in degree.
+The method returns the joints limit information via `.limit`.
+
+**Example**
+``` python
+robot.limit()
+# '{"j0": [-175.0, 175.0], "j1": [-175.0, 160.0], "j2": [-130.0, 130.0]}'
+
+# change the limit only for j0
+robot.set_limit({"j0": [-10.0, 10.0]})
+# '{"j0": [-10.0, 10.0], "j1": [-175.0, 160.0], "j2": [-130.0, 130.0]}'
+```
+
+### Toolhead 
 ``` python
 .toolhead()
 .set_toolhead()
