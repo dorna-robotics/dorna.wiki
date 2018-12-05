@@ -450,7 +450,7 @@ The input is similar to the input in [`.set_joint`](#Manually-home-the-Joints).
 If the process is successful, then the method return the current position in the joint coordinate system via `.position("joints")`. Otherwise, it will return `None`.
 
 ## Configuration
-
+The robot configuration object is a [JSON object][json] with multiple keys, that serves as place to hold the main features of the robot. During the [initialization](#creating-a-dorna-object), the robot loads and initialize the configuration object from the [configuration file][configuration]. Each key in this object represent one of the main features of the robot, and the value assigned to the key, can be number, string, array or even JSON object. Methods in this section provide access to view, edit and manipulate the this configuration object. For more detail about the features and the keys inside the configuration object and their formats visit [configuration page][configuration].
 ### Robot configuration
 ``` python
 .config()
