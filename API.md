@@ -2,8 +2,8 @@
   * [Creating a Dorna object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB ports](#listing-usb-ports)
-* [Send command to the robot](#send-command-to-the-robot)
-  * [Play commands](#play-commands)
+* [Sending commands to the robot](#send-commands-to-the-robot)
+  * [Playing commands](#playing-commands)
   * [Pause commands](#pause-commands)
   * [Halt robot](#halt-robot)
 * [Property](#property)
@@ -157,7 +157,7 @@ Dorna object runs multiple threads in the background. So, It is necessary to ru
 robot.terminate()
 ```
 
-## Send command to the robot
+## Sending commands to the robot
 After a successful connection, the robot is ready to receive and execute commands.
 Each [command][command] is a [JSON object][json] with three main keys (for more information on the list of available commands, visit the [command section][command]): 
 * `"command"`: Name of the command.
@@ -181,43 +181,27 @@ After submitting commands, the API assign additional keys to each command, in ad
 **Fig. 1:** The general architecture of a command submission. First a command is submitted, and it goes into a submission queue and waits there for its turn (state 0). The robot takes, processes and executes the command (state 1). Finally, when the execution of a command is over then the command process is done (state 2).  
 Here are the main methods, for playing, pausing, and halting commands.
 
-### Playing Commands 
+### Playing Commands
 ``` python
 .play (commands , append = True)
 ```
-Use this method to submit commands to the submission queue. If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via `.command`. Otherwise, it will return a [JSON object][json] explaining the error.
-
+Use this method to submit commands to the submission queue.
 Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
 
 **Input**
 
 This method has two inputs:
 * `commands` _(required) - different formats_: This represents the commands we are submitting to the submission queue, and can have different formats. The valid formats are listed here:
-  * [JSON array][json]: Whether there are multiple commands, or just one command for the submission (play). We can format them as a JSON array, where each element in the array is a valid command. 
-  * [JSON object][json]: If there is only one command for play, we can send it individually as a JSON object.
-  * List of dictionaries: 
-
-
-* `append` _(optional) - True or False_: It means whether we want the commands to stop proceeding if there is any error during processing the commands, or just ignore and skip any error. The parameter can be either True or False. True means ignore all the errors and force to fulfill and finish the set of commands. False, means run the commands until you get to the first command with an error (nonzero status).
-
-commands -- list, JSON list, dictionary, JSON dictionary: This is the main parameter and  holds all the commands. Notice that a valid command is just a dictionary with two keys, and the following format: cmd = {"command": command, "prm": prm}. Here, command holds the name of a command, and prm is the parameters for that specific command.
-
-The commands input has one of the following formats:
-
-List [cmd_0,cmd_1,...]: Each element of the list is a valid command. 
-
-JSON list '[cmd_0,cmd_1,...]'
-
-Dictionary {"command": command, "prm": prm}: If there is only one command for submission, then we can send that command directly, without putting it in a list.
-
-JSON dictionary '{"command": command, "prm": prm}': Similar to the previous bullet but in JSON format.
+  * [JSON object][json], or dictionary : If there is only one command for play, we can send it individually as a JSON object, or use python dictionary to represent the command (`json.loads`)
+  * [JSON array][json], or list of dictionaries: Whether there are multiple commands, or just one command for the submission (play). We can format them as a JSON array, where each element in the array is a valid command. Another option is to represent commands as a list of dictionaries (`json.loads`).
+* `append` _(optional) - True or False_: It means whether we want the `commands` to append to the current commands in the submission queue or not. `True` is the default value and it will append the `commands` to the submission queue. `False` will flush the submission queue first, then run the `.halt` method, and finally add the `commands` to the submission queue 
 
 **Return**
-* Return the the current job in a JSON format via .job.
+If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via `.command`. Otherwise, it will return a [JSON object][json] explaining the error.
 
 **Example**
 ```python
-robot.connect()          # start the connection process
+robot.play({"command": "io"})          # start the connection process
 '{"status": "connect", "id": "xxx-yyy-zzz", "port": "COM1", "config": "xxx.yaml", "fv": 10.10}' 
 ```
 
