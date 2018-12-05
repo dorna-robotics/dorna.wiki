@@ -19,12 +19,12 @@
 * [Configuration](#configuration)
   * [Robot Configuration](#robot-configuration)
   * [Number of axes](#number-of-axes)
-  * [Unit System](#unit-system)
+  * [Unit system](#unit-system)
   * [Joints limit](#Joints-limit)
   * [Toolhead](#Toolhead)
-  * [Default Speed](#Default-Speed)
-  * [Default Jerk](#Default-Jerk)
-  * [Motion Parameters](#Motion-Parameters)
+  * [Default speed](#Default-Speed)
+  * [Default jerk](#Default-Jerk)
+  * [Motion parameters](#Motion-Parameters)
 * [Helper Methods](#helper-methods)
   * [Move](#move)
   * [G-code](#g-code)
@@ -516,7 +516,7 @@ Return the robot joints limit in a [JSON object][json] format.
 .set_limit(prm)
 ```
 Set the joints limit of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
-The input is a set of joints `"j0"`, `"j1"` and `"j2"`, and the value assigned to each joint is an array of size 2 with the lower and upper limits in degree.
+The input keys are a set of joints `"j0"`, `"j1"` and `"j2"`, and the value assigned to each key (joint) is an array of size 2 with the lower and upper limits in degree (see Example).
 The method returns the joints limit information via `.limit`.
 
 **Example**
@@ -532,18 +532,76 @@ robot.set_limit({"j0": [-10.0, 10.0]})
 ### Toolhead 
 ``` python
 .toolhead()
-.set_toolhead()
 ```
-### Get And Set The Default Speed 
+Return the dimension of the toolhead in a [JSON object][json] format.
+ 
+``` python
+.set_toolhead(prm)
+```
+Set the dimension of the toolhead. Notice that, to run this method you need to be connected to the robot. Also, this method will interrupt and halt any running commands.  
+The input is a [JSON object][json], or its equivalent dictionary, `{"x": x_toolhead}`. Here, `x_toolhead` is the length of the toolhead.
+The method returns the toolhead information via `.toolhead`.
+
+**Example**
+``` python
+robot.toolhead()
+# '{"toolhead": {"x": 1.74}}'
+
+# change the toolhead length to 2 inches
+robot.set_toolhead({"x": 2})
+# '{"toolhead": {"x": 2}}'
+```
+
+
+### Default speed 
 ``` python
 .default_speed()
-.set_default_speed()
 ```
-### Get And Set The Default Jerk
+Return the default speed of the robot in a [JSON object][json] format.
+ 
+``` python
+.set_default_speed(prm)
+```
+Set the default speed of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
+The input keys are a set of the two coordinate systems `"joint"` and `"xyz"`, and the value assigned to each key (coordinate) is a positive number (see Example).
+The method returns the default speed information via `.default_speed`.
+
+**Example**
+``` python
+robot.default_speed()
+# '{"default_speed": {"xyz": 100, "joint": 1000}}'
+
+# change the default speed of the joints to 500 deg/min
+robot.set_default_speed({"joint": 500})
+# '{"default_speed": {"xyz": 100, "joint": 500}}'
+```
+
+
+
+### Default jerk 
 ``` python
 .default_jerk()
-.set_default_jerk()
 ```
+Return the default jerk of the robot in a [JSON object][json] format.
+ 
+``` python
+.set_default_jerk(prm)
+```
+Set the default jerk of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
+The input keys are a set of the two coordinate systems `"joint"` and `"xyz"`, and the value assigned to each key (coordinate) is an array of size 5 or 6 (depending on the number of axes) of positive number (see Example).
+The method returns the default jerk information via `.default_jerk`.
+
+**Example**
+``` python
+robot.default_jerk()
+# '{"default_jerk": {"xyz": [50, 50, 50, 300, 300, 300], "joint": [300, 300, 300, 300, 300, 300]}}'
+
+# change the default jerk of in the x direction to 100 unit/min^3
+robot.set_default_jerk({"xyz": [100, 50, 50, 300, 300]})
+# '{"default_jerk": {"xyz": [100, 50, 50, 300, 300], "joint": [300, 300, 300, 300, 300]}}'
+```
+
+
 ### Get And Set The Motion Parameters
 ``` python
 .motion()
