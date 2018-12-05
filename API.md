@@ -5,7 +5,7 @@
 * [Sending commands to the robot](#send-commands-to-the-robot)
   * [Playing commands](#playing-commands)
   * [Pause commands](#pause-commands)
-  * [Halt](#halt)
+  * [Halt the robot](#halt-the-robot)
 * [Property](#property)
   * [General status](#General-Status)
   * [Position](#Position)
@@ -17,8 +17,8 @@
   * [Manually home the Joints](#Manually-home-the-Joints)
   * [Calibration](#Calibration)
 * [Configuration](#configuration)
-  * [Robot Configuration](#Get-And-Save-The-Robot-Configuration)
-  * [Number of Axes](#Get-And-Set-The-Number-Of-Axes)
+  * [Robot Configuration](#robot-configuration)
+  * [Number of axes](#number-of-axes)
   * [Unit System](#Get-And-Set-The-Robot-Unit-System)
   * [Joints limit](#Joints-limit)
   * [Toolhead](#Toolhead)
@@ -409,37 +409,80 @@ robot.home("j1")
 ``` python
 .set_joint(joints)
 ```
-This method sets the absolute position for set of input joints. 
+This method sets the absolute position for the set of input joints. 
 Note that after running this method all the joints available in the input will be homed. So, this can be used as a way to home the robot without running the actual homing process.
 
 **Input**
 
-The input is required and it can take one of the joints `"j0"`, `"j1"`, `"j2"`, `"j3"` or `"j4"`.
+The input `joints` is required for this method. Input `joints` species the set of joints that we want to set the absolute position for, and the values assigned to each one of these joints. We can pass in the `joints` in different formats:
+* [JSON object][json], or dictionary : Here the keys are set of joints that are subjected (`j0`, `j1`, `j2`, `j3`, `j4`), and the value assign to each joint are the absolute position for that joint. For example `{"j0": 100, "j4":10}`, sets `j0` to `100` and `j4` to `10`, and keeps the rest of the joints intact. 
+* [JSON array][json], or list : A [JSON array][json] with size less than or equal to 5, where the index `N` in the array is the absolute value for the joint `N` (`jN`). For example [100, 0, 10], sets `j0` to `100`, `j1` to `0`, `j2` to `10`, and keeps the rest of the joints intact. 
 
 **Return**
 
-If the homing process is successful, then the method return the homing status via `.homed`. Otherwise, it will return `None`.
+If the process is successful, then the method return the homing status via `.homed`. Otherwise, it will return `None`.
 
 **Example**
 ```python
-robot.home("j1")
-# all joints are homed now, including j1
-# '{"j0": 1, "j1": 1, "j2": 1, "j3": 1, "j4": 1}'
+robot.position("joint")
+# [0, 0, 0, 0, 0]
+
+# Now change the value for j0
+robot.set_joint([0])
+# or
+# robot.set_joint({"j0": 0})
+# '{"j0": 1, "j1": 0, "j2": 0, "j3": 0, "j4": 0}'
 ```
 
+### Calibration
+``` python
+.calibrate(joints)
+```
+This method is basically equivalent to [`.set_joint`](#Manually-home-the-Joints). In addition to that, the true values assigned to each joint will be saved in the config variable. These values can be used later to initialize the value for each joint after the homing process.
+Notice that this we can only run this method if all the joints in the robot are homed.
+
+**Input**
+
+The input is similar to the input in [`.set_joint`](#Manually-home-the-Joints).
+
+**Return**
+
+If the process is successful, then the method return the current position in the joint coordinate system via `.position("joints")`. Otherwise, it will return `None`.
 
 ## Configuration
 
-### Get And Save The Robot Configuration
+### Robot configuration
 ``` python
 .config()
-.save_config()
 ```
+Returns the robot configuration in a [JSON object][json] format.
 
-### Get And Set The Number Of Axes 
+
+``` python
+.save_config(save_path = None)
+```
+Write and save the robot config (`.config`) in a [configuration file][configuration] located at `save_path`. The input `save_path` is a string that represents the path to the new configuration file. If the path is not given then the robot overwrite the [configuration file][configuration]. This method returns the robot general status via `.device`.
+
+### Number of axes 
 ``` python
 .axis()
-.set_axis()
+```
+Returns the number of axes in the robot in a [JSON object][json] format. A Dorna robot has either `5` or `6` axes:
+ 
+``` python
+.set_axis(prm)
+```
+Set the number of axes in the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
+The input format is `{"number": nmbr}`, where `nmbr` is the number of axes and is either `5` or `6`.  
+The method returns the axes information via `.axis`.
+
+**Example**
+``` python
+robot.axis()
+# '{"axis": {"number": 5}}' 
+
+robot.set_axis({"number": 6})
+# '{"axis": {"number": 6}}' 
 ```
 ### Get And Set The Robot Unit System 
 ``` python
