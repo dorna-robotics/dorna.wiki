@@ -12,8 +12,8 @@
   * [IO status](#IO-Status)
   * [Command status](#Command-status)
 * [Homing](#homing)
-  * [Homing Status of The Joints](#Homing-Status-Of-The-Joints)
-  * [Homing](#Homing)
+  * [Homing status of the joints](#Homing-Status-Of-The-Joints)
+  * [Home a joint](#Home-a-joint)
   * [Manually Set The Joints Value](#Manually-Set-The-Joints-Value)
   * [Calibration](#Calibration)
 * [Configuration](#configuration)
@@ -215,37 +215,17 @@ robot.play({"command": "move", "prm": {"movement": 1, "path": "joint", "j0": 10}
 ``` python
 .pause()
 ```
-Use this method to submit commands to the submission queue.
-Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
-
-**Input**
-
-This method has two inputs:
-* `commands` _(required) - different formats_: This represents the commands we are submitting to the submission queue, and can have different formats. The valid formats are listed here:
-  * [JSON object][json], or dictionary : If there is only one command for play, we can send it individually as a JSON object, or use python dictionary to represent the command (`json.loads`)
-  * [JSON array][json], or list of dictionaries: Whether there are multiple commands, or just one command for the submission (play). We can format them as a JSON array, where each element in the array is a valid command. Another option is to represent commands as a list of dictionaries (`json.loads`).
-* `append` _(optional) - True or False_: It means whether we want the `commands` to append to the current commands in the submission queue or not. `True` is the default value and it will append the `commands` to the submission queue. `False` will flush the submission queue first, then run the `.halt` method, and finally add the `commands` to the submission queue 
+Flush and return every commands from the submission queue, and return them. and the robot. Notice that the `.pause` method does not stop the robot instantly.
 
 **Return**
 
-If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via `.command`. Otherwise, it will return a [JSON object][json] explaining the error.
-
-**Example**
-```python
-# turn on the laser, and turn off the output 1
-robot.play({"command": "set_io", "prm": {"laser":1, "out2": 0}})
-# '[{"id": 125, "state": 0, "error": null, "message": null, "command": "set_io", "fulfill": true, "prm": {"laser": 1, "out2": 0}}]'
-
-# move j0 by 10 degrees
-robot.play({"command": "move", "prm": {"movement": 1, "path": "joint", "j0": 10}})
-# '[{"id": 127, "state": 0, "error": null, "message": null, "command": "move", "fulfill": true, "prm": {"movement": 1, "path": "joint", "j0": 10}}]'
-```
+Return a [JSON array][json] with the list of all commands in the submission queue (state 0).
 
 ### Halt the robot
 ``` python
 .halt()
 ```
-Stops all the motions, and flush every commands from the submission queue and the robot.
+Stops all the motions, and flush every commands from the submission queue and the robot (state 0 and 1).
 
 
 ## Property
@@ -377,6 +357,55 @@ robot.io()
 
 
 ## Homing
+The term **homing** in this context refers to a process that puts the absolute machine coordinates to a known position. Each joint j0, j1, j2, j3 and j4 is either homed `1`, or not homed `0`, and there are several methods available here to home a joint and set the absolute position for it.  
+Notice that the homing status of j3 and j4 are coupled to each other. This means, they are both either homed, or not homed, and homing one of them also home the other one.
+
+### Homing status of the joints
+``` python
+.homed()
+```
+Return the homing status of the robot in a [JSON object][json].
+
+**Return**
+
+The returned object has four keys `"j0"`, `"j1"`, `"j2"`, `"j3"` and `"j4"`, and the value assign to each key indicates the homing status. The values are:
+* `0`: The associated joint is not homed yet.
+* `1`: The associated joint is homed.
+* `null`: The homing status of the associated joint is unknown.
+
+| Key  | Value | Note |
+| --- | --- | --- |
+| `"jN"`| `0` = not homed, `1` = homed, `null` = unknown | Homing status of `jN`, for `N` from 1 to 4 |
+
+**Example**
+```python
+robot.homed()
+# all joints are homed except j1
+# '{"j0": 1, "j1": 0, "j2": 1, "j3": 1, "j4": 1}'
+```
+
+### Home a joint
+``` python
+.home(joint)
+```
+It will run the homing process for the given `joint`, and return the homing status via `.homed`.
+
+**Input**
+
+The input is required and it can take one of the joints `"j0"`, `"j1"`, `"j2"`, `"j3"` or `"j4"`.
+
+**Return**
+
+If the homing process is successful, then the method return the homing status via `.homed`. Otherwise, it will return `None`.
+
+**Example**
+```python
+robot.home("j1")
+# all joints are homed now, including j1
+# '{"j0": 1, "j1": 1, "j2": 1, "j3": 1, "j4": 1}'
+```
+
+
 
 ## Configuration
 
