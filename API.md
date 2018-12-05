@@ -5,7 +5,7 @@
 * [Sending commands to the robot](#send-commands-to-the-robot)
   * [Playing commands](#playing-commands)
   * [Pause commands](#pause-commands)
-  * [Halt robot](#halt-robot)
+  * [Halt](#halt)
 * [Property](#property)
   * [General status](#General-Status)
   * [Position](#Position)
@@ -183,7 +183,7 @@ Here are the main methods, for playing, pausing, and halting commands.
 
 ### Playing Commands
 ``` python
-.play (commands , append = True)
+.play(commands , append = True)
 ```
 Use this method to submit commands to the submission queue.
 Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
@@ -197,29 +197,56 @@ This method has two inputs:
 * `append` _(optional) - True or False_: It means whether we want the `commands` to append to the current commands in the submission queue or not. `True` is the default value and it will append the `commands` to the submission queue. `False` will flush the submission queue first, then run the `.halt` method, and finally add the `commands` to the submission queue 
 
 **Return**
+
 If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via `.command`. Otherwise, it will return a [JSON object][json] explaining the error.
 
 **Example**
 ```python
-robot.play({"command": "io"})          # start the connection process
-'{"status": "connect", "id": "xxx-yyy-zzz", "port": "COM1", "config": "xxx.yaml", "fv": 10.10}' 
+# turn on the laser, and turn off the output 1
+robot.play({"command": "set_io", "prm": {"laser":1, "out2": 0}})
+# '[{"id": 125, "state": 0, "error": null, "message": null, "command": "set_io", "fulfill": true, "prm": {"laser": 1, "out2": 0}}]'
+
+# move j0 by 10 degrees
+robot.play({"command": "move", "prm": {"movement": 1, "path": "joint", "j0": 10}})
+# '[{"id": 127, "state": 0, "error": null, "message": null, "command": "move", "fulfill": true, "prm": {"movement": 1, "path": "joint", "j0": 10}}]'
 ```
 
-### Halt 
+### Pause Commands
 ``` python
-.halt()
+.pause()
 ```
-End the current job and stop all the motions​.
-It is good to mention that, halt is a job itself. So, it will return a current job (halt) status via .job. Also, when you submit a new job, it will automatically halt the current running job (if there is any). So, there is no need for sending additional halt, before submitting a new job.
+Use this method to submit commands to the submission queue.
+Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
+
+**Input**
+
+This method has two inputs:
+* `commands` _(required) - different formats_: This represents the commands we are submitting to the submission queue, and can have different formats. The valid formats are listed here:
+  * [JSON object][json], or dictionary : If there is only one command for play, we can send it individually as a JSON object, or use python dictionary to represent the command (`json.loads`)
+  * [JSON array][json], or list of dictionaries: Whether there are multiple commands, or just one command for the submission (play). We can format them as a JSON array, where each element in the array is a valid command. Another option is to represent commands as a list of dictionaries (`json.loads`).
+* `append` _(optional) - True or False_: It means whether we want the `commands` to append to the current commands in the submission queue or not. `True` is the default value and it will append the `commands` to the submission queue. `False` will flush the submission queue first, then run the `.halt` method, and finally add the `commands` to the submission queue 
 
 **Return**
-* Return the the current job in a JSON format via .job.
+
+If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via `.command`. Otherwise, it will return a [JSON object][json] explaining the error.
 
 **Example**
 ```python
-robot.halt()     # halt all the motions
-'{"id": 19, "fulfill": true, "status": "processing", "commands": [{"command": "halt", "command_id": 0, "job_id": 19, "status": null, "message": null}]}'
+# turn on the laser, and turn off the output 1
+robot.play({"command": "set_io", "prm": {"laser":1, "out2": 0}})
+# '[{"id": 125, "state": 0, "error": null, "message": null, "command": "set_io", "fulfill": true, "prm": {"laser": 1, "out2": 0}}]'
+
+# move j0 by 10 degrees
+robot.play({"command": "move", "prm": {"movement": 1, "path": "joint", "j0": 10}})
+# '[{"id": 127, "state": 0, "error": null, "message": null, "command": "move", "fulfill": true, "prm": {"movement": 1, "path": "joint", "j0": 10}}]'
 ```
+
+### Halt the robot
+``` python
+.halt()
+```
+Stops all the motions, and flush every commands from the submission queue and the robot.
+
 
 ## Property
 ### General status
