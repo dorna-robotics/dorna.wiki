@@ -14,7 +14,7 @@
 * [Homing](#homing)
   * [Homing status of the joints](#Homing-Status-Of-The-Joints)
   * [Home a joint](#Home-a-joint)
-  * [Manually Set The Joints Value](#Manually-Set-The-Joints-Value)
+  * [Manually home the Joints](#Manually-home-the-Joints)
   * [Calibration](#Calibration)
 * [Configuration](#configuration)
   * [Robot Configuration](#Get-And-Save-The-Robot-Configuration)
@@ -405,6 +405,27 @@ robot.home("j1")
 # '{"j0": 1, "j1": 1, "j2": 1, "j3": 1, "j4": 1}'
 ```
 
+### Manually home the Joints
+``` python
+.set_joint(joints)
+```
+This method sets the absolute position for set of input joints. 
+Note that after running this method all the joints available in the input will be homed. So, this can be used as a way to home the robot without running the actual homing process.
+
+**Input**
+
+The input is required and it can take one of the joints `"j0"`, `"j1"`, `"j2"`, `"j3"` or `"j4"`.
+
+**Return**
+
+If the homing process is successful, then the method return the homing status via `.homed`. Otherwise, it will return `None`.
+
+**Example**
+```python
+robot.home("j1")
+# all joints are homed now, including j1
+# '{"j0": 1, "j1": 1, "j2": 1, "j3": 1, "j4": 1}'
+```
 
 
 ## Configuration
