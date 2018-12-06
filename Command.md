@@ -7,9 +7,11 @@
 
 ## Introduction
 In this section we describe the list of valid commands available for Dorna. 
-Each command is a [JSON object](#https://www.json.org/) with pairs of key and value. The two main keys for each command  are `"commands"` and `"prm"`, (`{"command": _command, "prm": _prm}`):
+Each command is a [JSON object](#https://www.json.org/) with pairs of key and value. The main keys for each command  are `"commands"`, `"prm"` and `"fulfill"` (`{"command": _command, "prm": _prm, "fulfill": _fulfill}`):
 * `"command"`: The value associated to this key holds the name of the command.
-* `"prm"`: The value assigned to this key holds the parameters for that specific command.
+* `"prm"`: The parameters for that specific command.
+* `"fulfill"`: The behavior of the command if any error occurs.
+
 
 | Command name  | Description |
 | --- | --- |
