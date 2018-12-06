@@ -27,10 +27,8 @@
   * [Motion parameters](#Motion-parameters)
 * [Helper Methods](#helper-methods)
   * [Move](#move)
+  * [Set IO](#set-io)
   * [G-code](#g-code)
-  * [Output](#output)
-  * [Laser](#laser)
-  * [Servo](#servo)
 
 ## Initialization
 For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
@@ -623,72 +621,36 @@ The method returns the motion information via [`.motion`](#motion-parameters).
 robot.motion()
 # '{"motion": {"jt": 1, "gpa": 2, "ct": 0.01}}'
 
-# make the motions smother by increasing jt
+# make the motions smoother by increasing jt
 robot.set_motion({"jt": 3})
 # '{"motion": {"jt": 3, "gpa": 2, "ct": 0.01}}'
 ```
 
 ## Helper Methods
+In this section we have provided few methods that make interaction with the robot easier.
+
 
 ### Move 
 ``` python
-.move(prm, append = True)
+.move(prm, fulfill = True, append = True)
 ```
-This method is basically equivalent to `.play({"command": "move", "prm": prm}, append)`.
-The only difference is that the `prm` parameter can also be given in a JSON object format.
+This method is basically equivalent to `.play({"command": "move", "prm": prm, "fulfill": fulfill}, append)`.  
+The `prm` parameter can be given in a [JSON object][json], or its equivalent python dictionary.
 
-**Example**
-```python
-???
+### Set IO 
+``` python
+.set_io(prm, fulfill = True, append = True)
 ```
+This method is basically equivalent to `.play({"command": "set_io", "prm": prm, "fulfill": fulfill}, append)`.
+The `prm` parameter can be given in a [JSON object][json], or its equivalent python dictionary.
 
 ### G-code 
 ``` python
-.gcode(prm, append = True)
+.gcode(prm, fulfill = True, append = True)
 ```
-This method is basically equivalent to `.play({"command": "gcode", "prm": prm}, append)`.
-The only difference is that the `prm` parameter can also be given in a JSON object format.
+This method is basically equivalent to `.play({"command": "gcode", "prm": prm, "fulfill": fulfill}, append)`.
+The `prm` parameter can be given in a [JSON object][json], or its equivalent python dictionary.
 
-**Example**
-```python
-???
-```
-
-### Output 
-``` python
-.output(prm, append = True)
-```
-This method is basically equivalent to `.play({"command": "output", "prm": prm}, append)`.
-The only difference is that the `prm` parameter can also be given in a JSON object format.
-
-**Example**
-```python
-???
-```
-
-### Laser 
-``` python
-.laser(prm, append = True)
-```
-This method is basically equivalent to `.play({"command": "laser", "prm": prm}, append)`.
-The only difference is that the `prm` parameter can also be given in a JSON object format.
-
-**Example**
-```python
-???
-```
-
-### Servo 
-``` python
-.servo(prm, append = True)
-```
-This method is basically equivalent to `.play({"command": "servo", "prm": prm}, append)`.
-The only difference is that the `prm` parameter can also be given in a JSON object format.
-
-**Example**
-```python
-???
-```
 
 [json]: https://www.json.org/
 [configuration]: configuration
