@@ -1,5 +1,6 @@
 * [Introduction](#introduction)
-* [Command](#command)
+* [Fulfill](#fulfill)
+* [Commands and parameters](#commands_and_parameters)
   * [Move](#move)
   * [Wait for Input](#wait-for-input)
   * [Set IO](#set_io)
@@ -7,11 +8,20 @@
 
 ## Introduction
 In this section we describe the list of valid commands available for Dorna. 
-Each command is a [JSON object](#https://www.json.org/) with pairs of key and value. The main keys for each command  are `"commands"`, `"prm"` and `"fulfill"` (`{"command": _command, "prm": _prm, "fulfill": _fulfill}`):
-* `"command"`: The value associated to this key holds the name of the command.
-* `"prm"`: The parameters for that specific command.
-* `"fulfill"`: The behavior of the command if any error occurs.
+Each command is a [JSON object](#https://www.json.org/) with pairs of key and value. The main keys for each command  are `"commands"`, `"prm"` and `"fulfill"` (general JSON object format: `{"command": _command, "prm": _prm, "fulfill": _fulfill}`):
+* `"command"` _(required) - string_: The value associated to this key holds the name of the command.
+* `"prm"` _(required) - different formats_: The parameters associated to the command.
+* `"fulfill"` _(optional) - true or false_: The behavior of the command during error, and the default value is `true`.
 
+## Fulfill
+
+The fulfill key defines the behavior of the command if any error happens. The value assigned to the `"fulfill"` key can be either `true` or `false`, and by default it is set to `true`:
+* `true`: If there was any error during this command, ignore the current command and jump to the next commands (ignore error).
+* `false`: If there was any error during this command, ignore the current and every command after this (pause if there was any error).
+
+## Commands and parameters
+
+Next we describe the valid commands and the parameter associated to each one of them.
 
 | Command name  | Description |
 | --- | --- |
@@ -19,14 +29,11 @@ Each command is a [JSON object](#https://www.json.org/) with pairs of key and va
 | [`wait_for_input`](#wait-for-input)| Wait for the input pattern |
 | [`set_io`](#set_io)| Set the IO |
 
-Next we describe the valid commands and the parameter associated to each command. 
-
-## Command
 ### Move
 ```json
 {"command": "move", "prm": }
 ```
-This command moves the robot to the given point in space. During a move command, the robot moves from an initial point (start point), to the end point. The end point positions can be given either in the joint coordinate system or the Cartesian coordinate system format. For better understanding, fix the coordinate system (joint or Cartesian), and assume that the start position is (a0, a1, a2, a3, a4) (similar calculation applies to the 6-axis robot), and the end position is (b0, b1, b2, b3, b4).
+This command moves the robot to a given point in space. During a move command, the robot moves from an initial point (start point), to the end point. The end point positions can be given either in the joint coordinate system or the Cartesian coordinate system format. For better understanding, fix the coordinate system (joint or Cartesian), and assume that the start position is (a0, a1, a2, a3, a4) (similar calculation applies to the 6-axis robot), and the end position is (b0, b1, b2, b3, b4).
 
 move command has multiple keys in the parameter.
 
