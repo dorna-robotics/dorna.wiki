@@ -121,8 +121,9 @@ Note that the connection process can take few seconds. During the connection pro
 
 **Example**
 ```python
-robot.connect()          # start the connection process
-''{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}' 
+# start the connection process
+robot.connect()
+'{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}' 
 ```
 
 ### Disconnect From The Robot 
@@ -137,15 +138,15 @@ Disconnect the Dorna object from the robot. 
 **Example**
 ```python
 robot.disconnect()
-'{"status": "disconnect", "id": "xxx-yyy-zzz", "port": "COM1", "config": "xxx.yaml", "fv": 10.10}' 
+'{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}'
 ```
 
 ### Terminate The Object 
 ``` python
 .terminate()
 ```
-Completely terminates the Dorna object. After calling this method, the Dorna object is no longer available for any type of communication with the robot. If you need to reestablish a connection with the robot again, make sure to make a new Dorna object.  
-Dorna object runs multiple threads in the background. So, It is necessary to run this method for every single Dorna object, and properly close all the background threads, before closing the program.
+Completely terminate the Dorna object. After calling this method, the Dorna object is no longer available for any type of communication with the robot. If you need to reestablish a connection with the robot again, make sure to make a new Dorna object.  
+Dorna object runs multiple threads in the background. So, it is necessary to run this method for every single Dorna object and properly close all the background threads, before closing the program.
 
 **Return**
 * Return `None`.
@@ -163,16 +164,16 @@ Each [command][command] is a [JSON object][json] with three main keys (for more 
 * `"fulfill"`: Whether to ignore error in this command (`True`), or pause if any error happened (`False`).
 
 Each Dorna object has a queue (submission queue) which is responsible for holding submitted commands. Commands in the submission queue will be sent to the robot one by one.  
-After submitting commands, the API assign additional keys to each command, in addition to the initial keys. The keys, and the value assign to them are (including the initial keys):
+After submitting commands, the API assign additional keys to each command, in addition to the initial keys. The keys and the value assigned to them are (including the initial keys):
 * `"command"`
 * `"prm"`
 * `"fulfill"`
-* `"id"`: A unique id number assign to each individual command. Ids are not continuous, but they are increasing non negative integer numbers. Using the id number we can track each individual command in real time. 
+* `"id"`: A unique id number assign to each individual command. Ids are not consecutive, but they are increasing non negative integer numbers. Using the id number we can track each individual command in real time. 
 * `"error"`: Error number associated to the command. `0` means no error (default), and anything nonzero represents an error. 
 * `"message"`: Holds the error message. 
 * `"state"`: State of the command. Each command has three main states. This key holds the state number of the command (see Fig. 1):
   * `0`: The command is in the submission queue, and has not been processed by the robot yet.
-  * `1`: The command is being processed by the Robot.
+  * `1`: The command is being processed by the robot.
   * `2`: The command process has been finished. 
 
 ![path_joint](https://docs.google.com/drawings/d/1s6FH_5TaeAicAaUKGVBdbFQiSPWlpYGP3bINgtUZ7bs/export/png)  
@@ -213,7 +214,7 @@ robot.play({"command": "move", "prm": {"movement": 1, "path": "joint", "j0": 10}
 ``` python
 .pause()
 ```
-Flush and return every commands from the submission queue, and return them. and the robot. Notice that the `.pause` method does not stop the robot instantly.
+Flush and return every commands from the submission queue. Notice that the `.pause` method does not stop the robot instantly.
 
 **Return**
 
