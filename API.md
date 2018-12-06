@@ -24,7 +24,7 @@
   * [Toolhead](#Toolhead)
   * [Default speed](#Default-Speed)
   * [Default jerk](#Default-Jerk)
-  * [Motion parameters](#Motion-Parameters)
+  * [Motion parameters](#Motion-parameters)
 * [Helper Methods](#helper-methods)
   * [Move](#move)
   * [G-code](#g-code)
@@ -450,37 +450,41 @@ The input is similar to the input in [`.set_joint`](#Manually-home-the-Joints).
 If the process is successful, then the method return the current position in the joint coordinate system via `.position("joints")`. Otherwise, it will return `None`.
 
 ## Configuration
-The robot configuration object is a [JSON object][json] with multiple keys, that serves as place to hold the main features of the robot. During the [initialization](#creating-a-dorna-object), the robot loads and initialize the configuration object from the [configuration file][configuration]. Each key in this object represent one of the main features of the robot, and the value assigned to the key, can be number, string, array or even JSON object. Methods in this section provide access to view, edit and manipulate the this configuration object. For more detail about the features and the keys inside the configuration object and their formats visit [configuration page][configuration].
+The robot configuration object is a [JSON object][json] with multiple keys, that serves as variable to hold the main features of the robot. During the [initialization](#creating-a-dorna-object), the robot reads the [configuration file][configuration] and initializes the configuration object. Each key in this object represents one of the main features of the robot, and the value assigned to each key, can be number, string, array or even JSON object.  
+Methods in this section provide access to view, edit and manipulate the configuration object. For more detail about the description and format of each key inside the configuration object visit the [configuration page][configuration].
+
 ### Robot configuration
 ``` python
 .config()
 ```
-Returns the robot configuration in a [JSON object][json] format.
-
+Return the robot configuration object in a [JSON object][json] format.
 
 ``` python
 .save_config(save_path = None)
 ```
-Write and save the robot config (`.config`) in a [configuration file][configuration] located at `save_path`. The input `save_path` is a string that represents the path to the new configuration file. If the path is not given then the robot overwrite the [configuration file][configuration]. This method returns the robot general status via `.device`.
+Write and save the robot configuration object into a YAML format [configuration file][configuration] located at `save_path`.  
+The input `save_path` is optional and it is a string holding the path to the new configuration file. If the `save_path` is not given then the robot overwrites the already existed [configuration file][configuration].  
+This method returns the robot general status via [`.device`](#General-Status).
 
 ### Number of axes 
 ``` python
 .axis()
 ```
-Return the number of axes in the robot in a [JSON object][json] format. A Dorna robot has either `5` or `6` axes.
+Return the number of axes in the robot in a [JSON object][json] format.
  
 ``` python
 .set_axis(prm)
 ```
-Set the number of axes in the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
-The input format is `{"number": nmbr}`, where `nmbr` is the number of axes and is either `5` or `6`.  
-The method returns the axes information via `.axis`.
+Set the number of axes in the robot.  
+The input parameter `prm` is required and it is either a [JSON object][json], or its equivalent python dictionary. The input format is `{"number": nmbr}`, where `nmbr` is the number of axes and it is either `5` or `6`.  
+This method returns the axes information via [`.axis`](#number-of-axes).
 
 **Example**
 ``` python
 robot.axis()
 # '{"axis": {"number": 5}}' 
 
+# change number of axes to 6
 robot.set_axis({"number": 6})
 # '{"axis": {"number": 6}}' 
 ```
@@ -493,9 +497,10 @@ Return the unit system of the robot in a [JSON object][json] format.
 ``` python
 .set_unit(prm)
 ```
-Set the unit system of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
-The input format is `{"length": l_unit}`, where the `l_unit` is the length unit system and it is either `"mm"` or `"inch"`.  
-The method returns the unit information via `.unit`.
+Set the unit system of the robot.  
+The input parameter `prm` is required and it is either a [JSON object][json], or its equivalent python dictionary equivalent. The input format is `{"length": l_unit}`, where the `l_unit` is the length unit system and it is either `"mm"` or `"inch"`. 
+ 
+The method returns the unit information via [`.unit`](#unit-system).
 
 **Example**
 ``` python
@@ -510,14 +515,15 @@ robot.set_unit({"length": "mm"})
 ``` python
 .limit()
 ```
-Return the robot joints limit in a [JSON object][json] format.
+Return the robot joints limits information in a [JSON object][json] format.
  
 ``` python
 .set_limit(prm)
 ```
-Set the joints limit of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
+Set the joints limits of the robot.  
+The input parameter `prm` is required and it is either a [JSON object][json], or its equivalent python dictionary.  
 The input keys are a set of joints `"j0"`, `"j1"` and `"j2"`, and the value assigned to each key (joint) is an array of size 2 with the lower and upper limits in degree (see Example).
-The method returns the joints limit information via `.limit`.
+The method returns the joints limit information via [`.limit`](#Joints-limit).
 
 **Example**
 ``` python
@@ -538,9 +544,9 @@ Return the dimension of the toolhead in a [JSON object][json] format.
 ``` python
 .set_toolhead(prm)
 ```
-Set the dimension of the toolhead. Notice that, to run this method you need to be connected to the robot. Also, this method will interrupt and halt any running commands.  
-The input is a [JSON object][json], or its equivalent dictionary, `{"x": x_toolhead}`. Here, `x_toolhead` is the length of the toolhead.
-The method returns the toolhead information via `.toolhead`.
+Set the dimension of the toolhead. Notice that, to run this method you need to be connected to the robot. Also, this method interrupts and halts any command running by the robot.  
+The input is a [JSON object][json], or its equivalent python dictionary, `{"x": x_toolhead}`. Here, `x_toolhead` is the length of the toolhead in the robot length unit system.
+The method returns the toolhead information via [`.toolhead`](#toolhead).
 
 **Example**
 ``` python
@@ -562,9 +568,9 @@ Return the default speed of the robot in a [JSON object][json] format.
 ``` python
 .set_default_speed(prm)
 ```
-Set the default speed of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
-The input keys are a set of the two coordinate systems `"joint"` and `"xyz"`, and the value assigned to each key (coordinate) is a positive number (see Example).
-The method returns the default speed information via `.default_speed`.
+Set the default speed of the robot.  
+The input parameter `prm` is required and it is either a [JSON object][json], or its equivalent python dictionary. The input keys are a set of the two coordinate systems `"joint"` and `"xyz"`, and the value assigned to each key (coordinate) is a positive number (see Example).
+The method returns the default speed information via [`.default_speed`](#default-speed).
 
 **Example**
 ``` python
@@ -576,8 +582,6 @@ robot.set_default_speed({"joint": 500})
 # '{"default_speed": {"xyz": 100, "joint": 500}}'
 ```
 
-
-
 ### Default jerk 
 ``` python
 .default_jerk()
@@ -587,9 +591,9 @@ Return the default jerk of the robot in a [JSON object][json] format.
 ``` python
 .set_default_jerk(prm)
 ```
-Set the default jerk of the robot. The input parameter `prm` is required and it is either a [JSON object][json], or its dictionary equivalent.  
-The input keys are a set of the two coordinate systems `"joint"` and `"xyz"`, and the value assigned to each key (coordinate) is an array of size 5 or 6 (depending on the number of axes) of positive number (see Example).
-The method returns the default jerk information via `.default_jerk`.
+Set the default jerk of the robot.  
+The input parameter `prm` is required and it is either a [JSON object][json], or its equivalent python dictionary. The input keys are a set of the two coordinate systems `"joint"` and `"xyz"`, and the value assigned to each key (coordinate) is an array of size `5` or `6` (depending on the number of axes) of positive numbers (see Example).  
+The method returns the default jerk information via [`.default_jerk`](#default-jerk).
 
 **Example**
 ``` python
@@ -601,12 +605,29 @@ robot.set_default_jerk({"xyz": [100, 50, 50, 300, 300]})
 # '{"default_jerk": {"xyz": [100, 50, 50, 300, 300], "joint": [300, 300, 300, 300, 300]}}'
 ```
 
-
-### Get And Set The Motion Parameters
+### Motion parameters
 ``` python
 .motion()
-.set_motion()
 ```
+Return the motion parameters of the robot in a [JSON object][json] format.
+ 
+``` python
+.set_motion(prm)
+```
+Set the motion parameters of the robot. Notice that, to run this method you need to be connected to the robot. Also, this method interrupts and halts any command running by the robot.
+The input parameter `prm` is required and it is either a [JSON object][json], or its equivalent python dictionary. The valid input keys are `"jt"`, `"gpa"` and `"ct"`. For more information about valid value assign to each key visit the [configuration page][configuration].  
+The method returns the motion information via [`.motion`](#motion-parameters).
+
+**Example**
+``` python
+robot.motion()
+# '{"motion": {"jt": 1, "gpa": 2, "ct": 0.01}}'
+
+# make the motions smother by increasing jt
+robot.set_motion({"jt": 3})
+# '{"motion": {"jt": 3, "gpa": 2, "ct": 0.01}}'
+```
+
 ## Helper Methods
 
 ### Move 
