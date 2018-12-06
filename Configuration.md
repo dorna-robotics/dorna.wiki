@@ -1,5 +1,5 @@
 * [Introduction](#introduction)
-* [Parameter](#parameter)
+* [Parameters](#parameters)
   * [Axis](#axis)
   * [Unit](#unit)
   * [Limit](#limit)
@@ -13,7 +13,7 @@ Some of the main parameters that describe the robot behavior are stored in the c
 The configuration file is formatted in [YAML](https://en.wikipedia.org/wiki/YAML). YAML is a human-readable language and can be used in many applications where data is being stored.   
 The configuration file is called `config.yaml`, and it is located in the main directory of the API. Each parameter is documented, so feel free to look through the files and get familiar with the parameters available to you.
 
-## Parameter
+## Parameters
 
 ### Axis
 This parameter stores the options for the axes of the robot. The available keys, and associated values are:
@@ -73,7 +73,7 @@ This parameter holds the default speed for the robot during a motion. There are 
 ### Default Jerk
 This parameter keeps the default jerk for the robot during a motion. The jerk values are usually very large, and the values here are divided by 1,000,000. Like default speed, there are two types of default jerk:
 * `joint`: The default jerk of the robot in the joint space as an array (list) of size 5, and each element in the array is given in deg per minutes^3. The default joint jerk only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"joint"`. The 5 elements in the array represents the default jerk for the 5 joints `j0` to `j4`, respectively.
-* `xyz`: The default jerk of the robot in the Cartesian (xyz) space as an array (list) of size 5. The xyz default jerk only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"line"`, or `"circle"`. The 5 elements in the array represents the default jerk for the 5 axes `x`, `y`, `z`, `a` and `b`, respectively. The first 3 axes `x`, `y` and `z` are given in the robot length unit per mmin^3, and the last 2 axes `a` and `b` are given in degree per min^3.
+* `xyz`: The default jerk of the robot in the Cartesian (xyz) space as an array (list) of size 5. The xyz default jerk only applies to the situation where the `"path"` parameter in a `"move"` command is equal to `"line"`, or `"circle"`. The 5 elements in the array represents the default jerk for the 5 axes `x`, `y`, `z`, `a` and `b`, respectively. The first 3 axes `x`, `y` and `z` are given in the robot length unit per min^3, and the last 2 axes `a` and `b` are given in degree per min^3.
 
 | Key  | Value |
 | --- | --- |
