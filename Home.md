@@ -4,7 +4,11 @@ Welcome to the Dorna wiki!
 
 ### Current pages
 * [Installation guide](installation)
+* [Robot configuration](configuration)
+* [Commands list](command)
+* [API documentation](api)
 
-
+[installation]: installation
 [configuration]: configuration
-[configuration]: configuration
+[command]: command
+[api]: api
