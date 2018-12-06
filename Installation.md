@@ -11,12 +11,12 @@ pip install dorna
 ```
 or
 ```bash
-pip install git+https://github.com/smhty/dorna.git
+pip install git+https://github.com/dorna-robotics/dorna.git
 ```
 **GitHub**  
 Another option is to first clone the repository from GitHub directly:
 ```bash
-git clone https://github.com/smhty/dorna.git
+git clone https://github.com/dorna-robotics/dorna.git
 ```
 Then run the `setup.py` file from that directory,
 ```bash
