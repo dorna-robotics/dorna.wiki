@@ -1,5 +1,5 @@
 ## Python
-This API is compatible with the Python 3.5+
+This API is compatible with the Python 3+
 
 ## Installation
 The latest version of the API is available on [PyPI](https://pypi.org/project/dorna/) and [GitHub](https://github.com/smhty/dorna).  
