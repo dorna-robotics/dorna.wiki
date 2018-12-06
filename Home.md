@@ -3,3 +3,8 @@
 Welcome to the Dorna wiki!
 
 ### Current pages
+* [Installation guide](installation)
+
+
+[configuration]: configuration
+[configuration]: configuration
