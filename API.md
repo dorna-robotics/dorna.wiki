@@ -2,7 +2,7 @@
   * [Creating a Dorna object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB ports](#listing-usb-ports)
-* [Sending commands to the robot](#send-commands-to-the-robot)
+* [Sending commands to the robot](#sending-commands-to-the-robot)
   * [Playing commands](#playing-commands)
   * [Pause commands](#pause-commands)
   * [Halt the robot](#halt-the-robot)
@@ -78,7 +78,7 @@ robot.port_list()
 .update_firmware(port_name = None , firmware_path = None)
 ```
 
-Update and install a new firmware to the robot connected to the robot.
+Update and install the robot firmware.
 
 **Notice**: In the Linux systems, make sure to install the [BOSSA utility software][bossa] before running the `update_firmware` method. For installing the BOSSA run the following command in the terminal  
 ```bash
@@ -111,7 +111,7 @@ robot.update_firmware(port_name = "COM15")
 .connect(port_name = None)
 ```
 Establish the connection between the Dorna object and the robot.
-Note that the connection process can take few seconds. By calling this method, If the connection is successful, the state of the robot changes to . If the connection is not successful for any reason, then the status changes to "disconnect". 
+Note that the connection process can take few seconds. During the connection process, the connection status of the robot is `1` (connecting). If the connection process is successful then the connection state of the robot changes to `2` (connected). Otherwise, if the connection process is not successful for any reason, then the connection state changes to `0` (disconnect). 
 
 **Input**
 * `port_name` _(optional) - string_: Name of the robot USB port, in string format. If the `port_name` is not given, then the API automatically looks for the proper USB port, and connects to the first available robot.
@@ -122,7 +122,7 @@ Note that the connection process can take few seconds. By calling this method, I
 **Example**
 ```python
 robot.connect()          # start the connection process
-'{"status": "connect", "id": "xxx-yyy-zzz", "port": "COM1", "config": "xxx.yaml", "fv": 10.10}' 
+''{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}' 
 ```
 
 ### Disconnect From The Robot 
