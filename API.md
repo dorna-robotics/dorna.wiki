@@ -664,7 +664,7 @@ The `prm` parameter can be given in a [JSON object][json], or its equivalent pyt
 
 [json]: https://www.json.org/
 [configuration]: configuration
-[command]: commands
+[commands]: commands
 [bossa]: http://www.shumatech.com/web/products/bossa
 [joint_coordinate]: https://www.dorna.ai/help/coordinate-system
 [xyz_coordinate]: https://www.dorna.ai/help/coordinate-system
