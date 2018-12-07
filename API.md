@@ -366,8 +366,8 @@ robot.io()
 
 
 ## Homing
-The term **homing** in this context refers to a process that puts the absolute machine coordinates to a known position. Each joint j0, j1, j2, j3 and j4 is either homed `1`, or not homed `0`, and there are several methods available here to home a joint and set the absolute position for it.  
-Notice that the homing status of j3 and j4 are coupled to each other. This means, they are both either homed, or not homed, and homing one of them also home the other one.
+The term homing in this context refers to a process that puts the absolute machine coordinates to a known position. Each joint j0, j1, j2, j3 and j4 is either homed `1`, or not homed `0`, and there are several methods available here to home a joint and set the absolute position for that.  
+**Notice**: The homing status of j3 and j4 are coupled to each other. This means, they are both either homed (`1`), or not homed (`1`), and homing one of them also home the other one.
 
 ### Homing status of the joints
 ``` python
@@ -377,14 +377,14 @@ Return the homing status of the robot in a [JSON object][json].
 
 **Return**
 
-The returned object has four keys `"j0"`, `"j1"`, `"j2"`, `"j3"` and `"j4"`, and the value assign to each key indicates the homing status. The values are:
+The returned object has four keys `"j0"`, `"j1"`, `"j2"`, `"j3"` and `"j4"`, and the value assign to each key indicates the homing status for that joint. The values are:
 * `0`: The associated joint is not homed yet.
 * `1`: The associated joint is homed.
 * `null`: The homing status of the associated joint is unknown.
 
 | Key  | Value | Note |
 | --- | --- | --- |
-| `"jN"`| `0` = not homed, `1` = homed, `null` = unknown | Homing status of `jN`, for `N` from 1 to 4 |
+| `"jN"`| `0` = not homed, `1` = homed, `null` = unknown | homing status of `jN`, for `N` from 1 to 4 |
 
 **Example**
 ```python
@@ -397,18 +397,19 @@ robot.homed()
 ``` python
 .home(joint)
 ```
-It will run the homing process for the given `joint`, and return the homing status via `.homed`.
+It will run the homing process for the given `joint`, and return the homing status via [`.homed`](#Homing-status-of-the-joints).
 
 **Input**
 
-The input is required and it can take one of the joints `"j0"`, `"j1"`, `"j2"`, `"j3"` or `"j4"`.
+The input is required and it can be one of the joints `"j0"`, `"j1"`, `"j2"`, `"j3"` or `"j4"`.
 
 **Return**
 
-If the homing process is successful, then the method return the homing status via `.homed`. Otherwise, it will return `None`.
+If the homing process is successful, then the method return the homing status via [`.homed`](#Homing-status-of-the-joints). Otherwise, it will return `None`.
 
 **Example**
 ```python
+# homing j1
 robot.home("j1")
 # all joints are homed now, including j1
 # '{"j0": 1, "j1": 1, "j2": 1, "j3": 1, "j4": 1}'
@@ -418,18 +419,18 @@ robot.home("j1")
 ``` python
 .set_joint(joints)
 ```
-This method sets the absolute position for the set of input joints. 
-Note that after running this method all the joints available in the input will be homed. So, this can be used as a way to home the robot without running the actual homing process.
+This method sets the absolute position for the set of input joints.  
+**Notice**: After running this method all the joints available in the input will be homed. So, this can be used as a way to home the robot without running the actual homing process.
 
 **Input**
 
-The input `joints` is required for this method. Input `joints` species the set of joints that we want to set the absolute position for, and the values assigned to each one of these joints. We can pass in the `joints` in different formats:
-* [JSON object][json], or dictionary : Here the keys are set of joints that are subjected (`j0`, `j1`, `j2`, `j3`, `j4`), and the value assign to each joint are the absolute position for that joint. For example `{"j0": 100, "j4":10}`, sets `j0` to `100` and `j4` to `10`, and keeps the rest of the joints intact. 
-* [JSON array][json], or list : A [JSON array][json] with size less than or equal to 5, where the index `N` in the array is the absolute value for the joint `N` (`jN`). For example [100, 0, 10], sets `j0` to `100`, `j1` to `0`, `j2` to `10`, and keeps the rest of the joints intact. 
+The input `joints` is required for this method. Input `joints` specifies the set of joints that we want to set the absolute position for, and the values assigned to each one of these joints. We can pass in the `joints` in different formats:
+* [JSON object][json], or Python dictionary : Here the keys are a set of joints that are subjected (`j0`, `j1`, `j2`, `j3`, `j4`), and the value assign to each joint are the absolute position for that joint. For example `{"j0": 100, "j4":10}`, sets `j0` to `100` and `j4` to `10`, and keeps the rest of the joints intact. 
+* [JSON array][json], or Python list : A [JSON array][json] (or its equivalent Python list) with size less than or equal to 5, where the index `N` in the array is the absolute value for the joint `N` (`jN`). For example [100, 0, 10], sets `j0` to `100`, `j1` to `0`, `j2` to `10`, and keeps the rest of the joints intact. 
 
 **Return**
 
-If the process is successful, then the method return the homing status via `.homed`. Otherwise, it will return `None`.
+If the process is successful, then the method return the homing status via [`.homed`](#Homing-status-of-the-joints). Otherwise, it will return `None`.
 
 **Example**
 ```python
@@ -447,8 +448,8 @@ robot.set_joint([0])
 ``` python
 .calibrate(joints)
 ```
-This method is basically equivalent to [`.set_joint`](#Manually-home-the-Joints). In addition to that, the true values assigned to each joint will be saved in the config variable. These values can be used later to initialize the value for each joint after the homing process.
-Notice that this we can only run this method if all the joints in the robot are homed.
+This method is basically equivalent to [`.set_joint`](#Manually-home-the-Joints). In addition to that, the true values assigned to each joint will be saved in the [config object](#configuration). These values can be used later to initialize the value for each joint after the [homing process][#Home-a-joint].  
+**Notice**: We can only run this method if all the joints in the robot are already homed.
 
 **Input**
 
@@ -456,10 +457,10 @@ The input is similar to the input in [`.set_joint`](#Manually-home-the-Joints).
 
 **Return**
 
-If the process is successful, then the method return the current position in the joint coordinate system via `.position("joints")`. Otherwise, it will return `None`.
+If the process is successful, then the method return the current position in the joint coordinate system via [`.position`][#position]. Otherwise, it will return `None`.
 
 ## Configuration
-The robot configuration object is a [JSON object][json] with multiple keys, that serves as variable to hold the main features of the robot. During the [initialization](#creating-a-dorna-object), the robot reads the [configuration file][configuration] and initializes the configuration object. Each key in this object represents one of the main features of the robot, and the value assigned to each key, can be number, string, array or even JSON object.  
+The robot configuration object is a [JSON object][json] with multiple keys, that serves as variable to hold the main features of the robot. During the [initialization](#creating-a-dorna-object), the robot reads the [configuration file][configuration] and initializes the configuration object. Each key in this object represents one of the main features of the robot, and the value assigned to each key, can be a number, string, array or even a JSON object.  
 Methods in this section provide access to view, edit and manipulate the configuration object. For more detail about the description and format of each key inside the configuration object visit the [configuration page][configuration].
 
 ### Robot configuration
@@ -655,13 +656,14 @@ The `prm` parameter can be given in a [JSON object][json], or its equivalent pyt
 This method is basically equivalent to `.play({"command": "set_io", "prm": prm, "fulfill": fulfill}, append)`.
 The `prm` parameter can be given in a [JSON object][json], or its equivalent python dictionary.
 
+<!---
 ### G-code 
 ``` python
 .gcode(prm, fulfill = True, append = True)
 ```
 This method is basically equivalent to `.play({"command": "gcode", "prm": prm, "fulfill": fulfill}, append)`.
 The `prm` parameter can be given in a [JSON object][json], or its equivalent python dictionary.
-
+-->
 
 [json]: https://www.json.org/
 [configuration]: configuration
