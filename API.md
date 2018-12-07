@@ -2,6 +2,9 @@
   * [Creating a Dorna object](#creating-a-dorna-object)
 * [Connection](#connection)
   * [Listing USB ports](#listing-usb-ports)
+  * [Updating firmware](#updating-firmware)
+  * [Connecting to the robot](#connecting-to-the-robot)
+  * [Disconnect from the robot](#disconnect-from-the-robot)
 * [Sending commands to the robot](#sending-commands-to-the-robot)
   * [Playing commands](#playing-commands)
   * [Pause commands](#pause-commands)
@@ -118,42 +121,44 @@ Establish the connection between the Dorna object and the robot.
 **Notice**: The connection process can take few seconds. During the connection process, the connection status of the robot is `1` (connecting). If the connection process is successful then the connection status of the robot changes to `2` (connected). Otherwise, if the connection process is not successful for any reason, then the connection status changes to `0` (disconnect). 
 
 **Input**
+
+This method takes one optional input:
 * `port_name` _(optional) - string_: Name of the robot USB port, in string format. If the `port_name` is not given, then the API automatically looks for the proper USB port, and connects to the first available robot.
 
 **Return**
-* Return the robot status via `.device`.
+Return the robot status via [`.device`](#general-status).
 
 **Example**
 ```python
 # start the connection process
 robot.connect()
-'{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}' 
+# '{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}' 
 ```
 
-### Disconnect From The Robot 
+### Disconnect From the robot 
 ``` python
 .disconnect()
 ```
 Disconnect the Dorna object from the robot. 
 
 **Return**
-* Return the robot status via `.device`.
+Return the robot status via [`.device`](#general-status).
 
 **Example**
 ```python
 robot.disconnect()
-'{"id": "012-345-6789-abc", "connection": 2, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}'
+# '{"id": "012-345-6789-abc", "connection": 0, "port": "COM40", "fv": 1.21, "config": "C:\\\\config.yaml", "state": 0}' 
 ```
 
-### Terminate The Object 
+### Terminate the object 
 ``` python
 .terminate()
 ```
-Completely terminate the Dorna object. After calling this method, the Dorna object is no longer available for any type of communication with the robot. If you need to reestablish a connection with the robot again, make sure to make a new Dorna object.  
-Dorna object runs multiple threads in the background. So, it is necessary to run this method for every single Dorna object and properly close all the background threads, before closing the program.
+Completely terminate the Dorna object. After calling this method, the Dorna object is no longer available for any type of communication with the robot. If you need to re establish a connection with the robot again, make sure to make a new Dorna object.  
+**Notice**: Dorna object runs multiple threads in the background. So, it is necessary to run this method for every single Dorna object and properly close all the background threads, before closing the program.
 
 **Return**
-* Return `None`.
+Return `None`.
 
 **Example**
 ```python
@@ -162,7 +167,7 @@ robot.terminate()
 
 ## Sending commands to the robot
 After a successful connection, the robot is ready to receive and execute commands.
-Each [command][command] is a [JSON object][json] with three main keys (for more information on the list of available commands, visit the [command section][command]): 
+Each [command][commands] is a [JSON object][json] with three main keys (for more information on the list of available commands, visit the [command section][commands]): 
 * `"command"`: Name of the command.
 * `"prm"`: Parameters associated to the command.
 * `"fulfill"`: Whether to ignore error in this command (`True`), or pause if any error happened (`False`).
@@ -189,7 +194,7 @@ Here are the main methods, for playing, pausing, and halting commands.
 .play(commands , append = True)
 ```
 Use this method to submit commands to the submission queue.
-Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][command] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
+Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][commands] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
 
 **Input**
 
@@ -659,7 +664,7 @@ The `prm` parameter can be given in a [JSON object][json], or its equivalent pyt
 
 [json]: https://www.json.org/
 [configuration]: configuration
-[command]: command
+[command]: commands
 [bossa]: http://www.shumatech.com/web/products/bossa
 [joint_coordinate]: https://www.dorna.ai/help/coordinate-system
 [xyz_coordinate]: https://www.dorna.ai/help/coordinate-system
