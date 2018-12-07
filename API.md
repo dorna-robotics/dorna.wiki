@@ -13,7 +13,7 @@
   * [General status](#General-Status)
   * [Position](#Position)
   * [IO status](#IO-Status)
-  * [Command status](#Command-status)
+  * [Commands status](#Commands-status)
 * [Homing](#homing)
   * [Homing status of the joints](#Homing-Status-Of-The-Joints)
   * [Home a joint](#Home-a-joint)
@@ -167,9 +167,9 @@ robot.terminate()
 
 ## Sending commands to the robot
 After a successful connection, the robot is ready to receive and execute commands.
-Each [command][commands] is a [JSON object][json] with three main keys (for more information on the list of available commands, visit the [command section][commands]): 
+Each [command][commands] is a [JSON object][json] with three main keys (for more information on the list of available commands, visit the [commands page][commands]): 
 * `"command"`: Name of the command.
-* `"prm"`: Parameters associated to the command.
+* `"prm"`: Parameters associated to that command.
 * `"fulfill"`: Whether to ignore error in this command (`True`), or pause if any error happened (`False`).
 
 Each Dorna object has a queue (submission queue) which is responsible for holding submitted commands. Commands in the submission queue will be sent to the robot one by one.  
@@ -180,33 +180,34 @@ After submitting commands, the API assign additional keys to each command, in ad
 * `"id"`: A unique id number assign to each individual command. Ids are not consecutive, but they are increasing non negative integer numbers. Using the id number we can track each individual command in real time. 
 * `"error"`: Error number associated to the command. `0` means no error (default), and anything nonzero represents an error. 
 * `"message"`: Holds the error message. 
-* `"state"`: State of the command. Each command has three main states. This key holds the state number of the command (see Fig. 1):
+* `"state"`: State of the command. Each command has three main states. This key holds the state number of the command (see Fig. 1). The valid states are:
   * `0`: The command is in the submission queue, and has not been processed by the robot yet.
   * `1`: The command is being processed by the robot.
   * `2`: The command process has been finished. 
 
 ![path_joint](https://docs.google.com/drawings/d/1s6FH_5TaeAicAaUKGVBdbFQiSPWlpYGP3bINgtUZ7bs/export/png)  
-**Fig. 1:** The general architecture of a command submission. First a command is submitted, and it goes into a submission queue and waits there for its turn (state 0). The robot takes, processes and executes the command (state 1). Finally, when the execution of a command is over then the command process is done (state 2).  
+**Fig. 1:** The general architecture of a command submission. First, a command is submitted, and it goes into a submission queue and waits there for its turn (state 0). The robot takes, processes and executes the command (state 1). Finally, when the execution of a command is over then the command process is done (state 2).  
+
 Here are the main methods, for playing, pausing, and halting commands.
 
-### Playing Commands
+### Playing commands
 ``` python
 .play(commands , append = True)
 ```
-Use this method to submit commands to the submission queue.
-Notice that, we can group multiple commands together as an [array][json] (list), and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"`][commands] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
+Use this method to submit commands to the submission queue.  
+**Notice**: We can group multiple commands together as an [array][json], and feed them all to the submission queue, instead of sending them one by one. The main benefit of sending multiple commands especially for the [`"move"` command][commands] at once, is that the robot can plan all the motions ahead of time and execute a better (smoother) motion.
 
 **Input**
 
 This method has two inputs:
 * `commands` _(required) - different formats_: This represents the commands we are submitting to the submission queue, and can have different formats. The valid formats are listed here:
-  * [JSON object][json], or dictionary : If there is only one command for play, we can send it individually as a JSON object, or use python dictionary to represent the command (`json.loads`)
-  * [JSON array][json], or list of dictionaries: Whether there are multiple commands, or just one command for the submission (play). We can format them as a JSON array, where each element in the array is a valid command. Another option is to represent commands as a list of dictionaries (`json.loads`).
-* `append` _(optional) - True or False_: It means whether we want the `commands` to append to the current commands in the submission queue or not. `True` is the default value and it will append the `commands` to the submission queue. `False` will flush the submission queue first, then run the `.halt` method, and finally add the `commands` to the submission queue 
+  * [JSON object][json], or Python dictionary : If there is only one command to play, we can send it individually as a [JSON object][json], or use it equivalent Python dictionary to represent the command (`json.loads`).
+  * [JSON array][json], or Python list of dictionaries: Whether there are multiple commands, or just one single command for the submission (play). We can format them as a JSON array, where each element in the array is a valid command. Another option is to represent the array of commands as a list of dictionaries (`json.loads`).
+* `append` _(optional) - True or False_: It means whether we want the `commands` to append to the current commands in the submission queue or not. `True` is the default value and it will append the `commands` to the submission queue. `False` will flush the submission queue, run the [`.halt`](#halt-the-robot) method, and add the input `commands` to the submission queue. 
 
 **Return**
 
-If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via `.command`. Otherwise, it will return a [JSON object][json] explaining the error.
+If the submission is successful then it will return a [JSON array][json] with the list of submitted commands via [`.command`](#commands-status). Otherwise, it will return a [JSON object][json] explaining the error.
 
 **Example**
 ```python
@@ -223,18 +224,17 @@ robot.play({"command": "move", "prm": {"movement": 1, "path": "joint", "j0": 10}
 ``` python
 .pause()
 ```
-Flush and return every commands from the submission queue. Notice that the `.pause` method does not stop the robot instantly.
+Flush and return every all the commands from the submission queue. Notice that the `.pause` method does not necessarily stop the robot instantly.
 
 **Return**
 
-Return a [JSON array][json] with the list of all commands in the submission queue (state 0).
+Return a [JSON array][json] with the list of all commands in the submission queue (commands with state 0).
 
 ### Halt the robot
 ``` python
 .halt()
 ```
-Stops all the motions, and flush every commands from the submission queue and the robot (state 0 and 1).
-
+Stop all the motions, and flush every commands from the submission queue and the robot (commands with state 0 and 1).
 
 ## Property
 ### General status
@@ -333,7 +333,7 @@ robot.io()
 # '{"out1": 1, "out2": 1, "out3": 1, "out4": 1, "in1": 0, "in2": 0, "in3": 0, "in4": 1, "do1mo": 1, "do2mo": 1, "do3mo": 1, "do4mo": 1, "di1mo": 0, "di2mo": 0, "di3mo": 0, "di4mo": 1, "servo": 550, "laser": 1}'
 ```
 
-### Command status
+### Commands status
 ``` python
 .command(*prm)
 ```
