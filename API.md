@@ -337,8 +337,12 @@ robot.io()
 
 ### Commands status
 ``` python
-.command(*prm)
+.command(**prm)
 ```
+Return a [JSON array][json] that contains submitted commands based on their ids or states.
+The input `**prm` can be either `id = `
+current position of the robot in a [JSON array][json] format. The potion can be returned either in the [joint coordinate system][joint_coordinate] or the [Cartesian coordinate system][xyz_coordinate] (xyz coordinate system).   
+
 {"id": 2, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{line:n}"}
 
 
