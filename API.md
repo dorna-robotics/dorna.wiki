@@ -337,38 +337,32 @@ robot.io()
 
 ### Commands status
 ``` python
-.command(**prm)
+.command(prm)
 ```
-Return a [JSON array][json] that contains submitted commands based on their ids or states.
-The input `**prm` can be either `id = `
-current position of the robot in a [JSON array][json] format. The potion can be returned either in the [joint coordinate system][joint_coordinate] or the [Cartesian coordinate system][xyz_coordinate] (xyz coordinate system).   
+Return a [JSON array][json] that contains commands matching the given pattern. The pattern is either based on the command ids or the command states. 
 
-{"id": 2, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{line:n}"}
+**Input**
 
-
-Return the current IO status of the robot. This includes the value of: inputs, mode of inputs, outputs, mode of outputs, laser and servo.
+The input parameter `prm` is either a [JSON object][json], or its equivalent Python dictionary. `prm` has only one key, and the key is either `"id"` or `"state"`.
+* `"id"`: The value assign to this key is an array of command ids (numbers) that we are looking for. The method searches for commands that match the given ids array, and returns them all in a [JSON array][json].
+* `"state"`: The value assign to this key is an array of valid command states. The method looks for commands with the given state, and returns them in a [JSON array][json].  
+**Notice**: The valid state for a submitted command is `0`, `1` or `2`. 
 
 **Return**
 
-The `.io()` method returns all these status in a [JSON object][json] format. The keys and the values assigned to them are listed here:
-
-| Key  | Value | Note |
-| --- | --- | --- |
-| `"outN"`| `0` = off, `1` = on, `null` = unknown | Get the value for the output `N`, for `N` from 1 to 4 |
-| `"doNmo"`| `0`= active low, `1` = active high, `null` = unknown | Get the mode for the output `N`, for `N` from 1 to 4 |
-| `"inN"`| `0` = off, `1` = on, `null` = unknown | Get the value for the input `N`, for `N` from 1 to 4 |
-| `"diNmo"`| `0`= active low, `1` = active high, `null` = unknown | Get the mode for the input `N`, for `N` from 1 to 4 |
-| `"laser"`| `0` = off, `1` = on, `null` = unknown | Get the laser status |
-| `"servo"`| Any number from `0` (all open) to `1000` (all closed), or `null` = unknown | Get the servo value |
+Return a [JSON array][json], where each element in the array is a command matching the `prm` pattern.
+**Notice**: If no command matches the input `prm` pattern, then the method returns an empty array (`[]`).
 
 **Example**
 ```python
-robot.io()
-# '{"out1": 1, "out2": 1, "out3": 1, "out4": 1, "in1": 0, "in2": 0, "in3": 0, "in4": 1, "do1mo": 1, "do2mo": 1, "do3mo": 1, "do4mo": 1, "di1mo": 0, "di2mo": 0, "di3mo": 0, "di4mo": 1, "servo": 550, "laser": 1}'
+# find commands with id = 2, 3 
+robot.command({"id":[2, 3]})
+# '[{"id": 2, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{line:n}"}, {"id": 3, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{id: n, fv:n}"}]'
+
+# find commands with state = 2 
+robot.command({"state":[2]})
+# '[{"id": 2, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{line:n}"}, {"id": 3, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{id: n, fv:n}"}, {"id": 5, "state": 2, "error": 0, "message": null, "command": "g2core", "fulfill": true, "prm": "{sr: n}"}]'
 ```
-
-
-
 
 ## Homing
 The term homing in this context refers to a process that puts the absolute machine coordinates to a known position. Each joint j0, j1, j2, j3 and j4 is either homed `1`, or not homed `0`, and there are several methods available here to home a joint and set the absolute position for that.  
