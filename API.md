@@ -31,8 +31,9 @@
 * [Helper Methods](#helper-methods)
   * [Move](#move)
   * [Set IO](#set-io)
+<!--  
   * [G-code](#g-code)
-
+-->
 ## Initialization
 For interacting with the API, the first step is to create and initialize a new Dorna object. Dorna object has some default [[configuration|configuration]], but we can initialize it with our own customized configuration file, and pass in a path to a customized configuration file during the initialization as a parameter.
 
