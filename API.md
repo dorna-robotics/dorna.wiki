@@ -339,19 +339,19 @@ robot.io()
 ``` python
 .command(prm)
 ```
-Return a [JSON array][json] that contains commands matching the given pattern. The pattern is either based on the command ids or the command states. 
+Return a [JSON array][json] that contains submitted commands that are matching the given pattern. The pattern is either based on the command id or the command state. 
 
 **Input**
 
-The input parameter `prm` is either a [JSON object][json], or its equivalent Python dictionary. `prm` has only one key, and the key is either `"id"` or `"state"`.
-* `"id"`: The value assign to this key is an array of command ids (numbers) that we are looking for. The method searches for commands that match the given ids array, and returns them all in a [JSON array][json].
-* `"state"`: The value assign to this key is an array of valid command states. The method looks for commands with the given state, and returns them in a [JSON array][json].  
+The input parameter `prm` can be a [JSON object][json], or its equivalent Python dictionary. `prm` has only one key, and the key is either `"id"` or `"state"`.
+* `"id"`: The value assigned to this key is an array of command ids (numbers) that we are looking for. The method searches and finds commands that match one of the given ids array, and returns them all in a [JSON array][json].
+* `"state"`: The value assigned to this key is an array of valid command states. The method searches and finds commands that match one of the given states array, and returns them in a [JSON array][json].  
 **Notice**: The valid state for a submitted command is `0`, `1` or `2`. 
 
 **Return**
 
 Return a [JSON array][json], where each element in the array is a command matching the `prm` pattern.
-**Notice**: If no command matches the input `prm` pattern, then the method returns an empty array (`[]`).
+**Notice**: If no command matches the input pattern `prm`, then the method returns an empty array (`[]`).
 
 **Example**
 ```python
