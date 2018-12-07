@@ -41,7 +41,8 @@ Dorna(config_path = None)
 * `config_path` _(optional) - string_: Path to a customized [[configuration|configuration]].
 
 **Return**
-* An instance of Dorna class.
+
+Return an instance of the Dorna class (Dorna object).
 
 **Example**
 ```python
@@ -56,7 +57,7 @@ robot = Dorna()
 ```
 
 ## Connection
-After initialization step, we need to establish a communication link between the Dorna object and the robot controller box. There are set of methods available for this purpose. 
+After the [initialization step](#initialization), we need to establish a communication link between the Dorna object and the robot controller box. There are set of methods available for this purpose. 
 
 ### Listing USB ports 
 ``` python
@@ -64,7 +65,7 @@ After initialization step, we need to establish a communication link between th
 ```
 
 **Return**
-* Return the name of all available USB ports in a [JSON array][json] format.
+Return the name of all available USB ports in a [JSON array][json] format.
 
 **Example**
 ```python
@@ -80,12 +81,14 @@ robot.port_list()
 
 Update and install the robot firmware.
 
-**Notice**: In the Linux systems, make sure to install the [BOSSA utility software][bossa] before running the `update_firmware` method. For installing the BOSSA run the following command in the terminal  
+**Notice**: In the Linux systems, make sure to install the [BOSSA utility software][bossa] before running the `.update_firmware` method. For installing the BOSSA run the following command in the terminal.
 ```bash
 sudo apt-get install bossa-cli
 ```   
 
 **Input**
+
+This method takes two optional inputs:
 * `port_name` _(optional) - string_: Name of the USB port connected to the robot. If no USB port is passed as an argument, then the Dorna object automatically finds the first valid USB port, and updates the robot connect to that port.
 * `firmware_path` _(optional) - string_: Path to the firmware binary file (.bin file). If the firmware path is not given, then the default firmware that comes with the API package will be installed.
 
