@@ -93,13 +93,14 @@ This method takes two optional inputs:
 * `firmware_path` _(optional) - string_: Path to the firmware binary file (.bin file). If the firmware path is not given, then the default firmware that comes with the API package will be installed.
 
 **Return**
-* A [JSON object][json] with two keys `"status"` and `"message"`:
-  * `"status"`: If the update process is successful then the value assigned to the `"status"` is `0`, otherwise it is `100`.
-  * `"message"`: A string message that provides additional information about the update process.
+
+Return a [JSON object][json] with two keys `"status"` and `"message"`:
+* `"status"`: If the update process is successful then the value assigned to the `"status"` is `0`, otherwise it is `100`.
+* `"message"`: A string message that provides additional information about the update process.
 
 **Example**
 ```python
-# Robot is connected to COM1
+# robot is connected to COM1
 robot.update_firmware()
 #'{"status": 0, "message": "firmware updated"}'
 
@@ -109,12 +110,12 @@ robot.update_firmware(port_name = "COM15")
 #'{"status": 100, "message": "USB port stopped working, try again"}'
 ```
 
-### Connecting to The Robot 
+### Connecting to the robot 
 ``` python
 .connect(port_name = None)
 ```
-Establish the connection between the Dorna object and the robot.
-Note that the connection process can take few seconds. During the connection process, the connection status of the robot is `1` (connecting). If the connection process is successful then the connection state of the robot changes to `2` (connected). Otherwise, if the connection process is not successful for any reason, then the connection state changes to `0` (disconnect). 
+Establish the connection between the Dorna object and the robot.  
+**Notice**: The connection process can take few seconds. During the connection process, the connection status of the robot is `1` (connecting). If the connection process is successful then the connection status of the robot changes to `2` (connected). Otherwise, if the connection process is not successful for any reason, then the connection status changes to `0` (disconnect). 
 
 **Input**
 * `port_name` _(optional) - string_: Name of the robot USB port, in string format. If the `port_name` is not given, then the API automatically looks for the proper USB port, and connects to the first available robot.
