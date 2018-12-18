@@ -4,11 +4,11 @@ Welcome to the dorna Wiki!
 
 ### Current pages
 * [API documentation](api)
-* [Commands list](command)
+* [Commands list](commands)
 * [Installation guide](installation)
 * [Robot configuration](configuration)
 
 [installation]: installation
 [configuration]: configuration
-[command]: command
+[commands]: commands
 [api]: api
