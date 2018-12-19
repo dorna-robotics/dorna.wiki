@@ -3,7 +3,7 @@
 * [Commands and parameters](#commands_and_parameters)
   * [Move](#move)
   * [Wait for Input](#wait-for-input)
-  * [Set IO](#set_io)
+  * [Set IO](#set-io)
   * [Sleep](#sleep)
 
 ## Introduction
@@ -126,7 +126,7 @@ The parameter can include multiple pairs of key and value according to the follo
 **Example**
 ``` python
 # Set the input 1 mode to active low, output 1 value to 1, turn on the laser, and set the servo to 500   
-{"command": "set_io", "prm": {"in1mo": 0, "ou1": 1, "laser": 1, "servo": 500}}
+{"command": "set_io", "prm": {"in1mo": 0, "out1": 1, "laser": 1, "servo": 500}}
 ```
 
 ### Sleep
